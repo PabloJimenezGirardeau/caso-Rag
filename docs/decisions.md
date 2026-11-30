@@ -1,0 +1,18 @@
+# Registro de decisiones
+
+**Acordada**: cerrada. **Propuesta**: es la opción de partida y puede cambiar. **Pendiente**: sin decidir.
+
+| N.º | Estado | Decisión | Motivo y límites |
+|---|---|---|---|
+| 1 | Acordada | Interfaz en HTML, al final del proyecto | La consola y la web usarán el mismo motor, de modo que la interfaz no cambie las respuestas. La clave de una posible API nunca llega al navegador. |
+| 2 | Acordada | Preparación directamente en `main`; una rama por fase y PR cuando haya código | `main` debe funcionar siempre: es la versión de la demostración. |
+| 3 | Acordada | 20 preguntas reservadas, usadas una sola vez al final | Estiman el rendimiento sin el sesgo del ajuste. Las redactó un agente de IA independiente que recibió solo el enunciado. Se guardan fuera del repositorio. SHA-256: `e0b582a9108ef2c3fec11c3becc6dd742b2d2b87f05e52ded8a0ba7f78a5044a`. Limitaciones: la huella prueba que no cambiaron, no que nadie las leyera, y un modelo del mismo tipo puede tener sesgos parecidos. |
+| 4 | Acordada | Las respuestas reservadas las corrige una persona | Escala 0–2 en corrección, fidelidad y completitud, comprobando la fuente citada. |
+| 5 | Acordada | Lista de fuentes propia, elegida con el mapa de cobertura | Cada fuente debe cubrir un hueco y pasar el mismo filtro: fiabilidad, texto legible, licencia y cobertura comprobada. |
+| 6 | Propuesta | Wikipedia fuera de la base | Es una fuente terciaria. En la fase 5 se medirá si ayuda como apoyo identificado. |
+| 7 | Propuesta | Tamaño de chunk por experimento | Se compara el recall con el mismo total de texto recuperado. Los pasajes correctos se marcan por documento y página, no por número de chunk. |
+| 8 | Propuesta | Optuna solo para el buscador | El umbral de abstención se elige con la curva de errores y el prompt se revisa leyendo respuestas. |
+| 9 | Propuesta | Series en SQLite y cifras calculadas por código | El enunciado exige consultas reproducibles. El LLM no calcula ni genera cifras. |
+| 10 | Pendiente | LLM: local o por API | El enunciado exige un único modelo en todo el flujo. |
+| 11 | Acordada | 11 conjuntos de series de 8 proveedores, con una principal y una de contraste | Elegidos por cobertura comprobada. FMI y ONU se incluyen por su cobertura de deuda y de agregados continentales. |
+| 12 | Propuesta | Material del FMI: descargas puntuales, sin redistribuir los textos | Sus condiciones prohíben la descarga masiva automatizada y el entrenamiento de LLM sin permiso. Si el LLM es por API, debe ser uno que no entrene con lo que se le envía. |

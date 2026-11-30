@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- La memoria económica ---
+
+# Material docente: no se redistribuye
+/La_memoria_economica_ML.pdf
+/metodologia_rag.txt
+/ejemplo/
+/guia_rag_historia_economia/
+
+# Datos descargados y generados: se reconstruyen con scripts
+/data/raw/
+/data/processed/
+
+# Índices y modelos
+.chroma*/
+*.faiss
+*.gguf
