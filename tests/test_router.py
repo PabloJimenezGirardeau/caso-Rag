@@ -35,3 +35,12 @@ def test_longest_indicator_wins():
 def test_mixed_and_historical():
     assert classify("¿Por qué subió la inflación en Alemania en 1923?").kind == "mixta"
     assert classify("¿Cómo cambió el sistema monetario tras Bretton Woods?").kind == "historica"
+
+
+def test_decades():
+    assert find_years("los anos ochenta") == list(range(1980, 1990))
+
+
+def test_world_war_is_not_the_world():
+    assert classify("¿Cómo se financió la Primera Guerra Mundial?").territories == []
+    assert classify("¿Cuál fue la inflación mundial en 1990?").territories == ["WLD"]

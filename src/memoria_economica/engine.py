@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from memoria_economica.config import INSUFFICIENT_EVIDENCE, settings
+from memoria_economica.config import INSUFFICIENT_EVIDENCE, settings, vocabulary
 from memoria_economica.retrieval import embeddings
 from memoria_economica.retrieval.bm25 import BM25
 from memoria_economica.retrieval.hybrid import fuse
@@ -29,6 +29,7 @@ class Answer:
     query: Query
     status: str = "sin_evidencia"  # "respondida", "parcial" o "sin_evidencia"
     series: list[SeriesResult] = field(default_factory=list)
+    contrast: list[SeriesResult] = field(default_factory=list)  # otras series del mismo concepto
     passages: list[Passage] = field(default_factory=list)
     discarded: list[Passage] = field(default_factory=list)  # hallados, pero sin respaldo suficiente
     similarity: float = 0.0  # coseno del trozo más parecido
@@ -71,19 +72,34 @@ class Engine:
             return
         for indicator in q.indicators:
             for territory in q.territories:
-                label = f"{indicator['clave']} ({territory})"
-                results = query(self.db, indicator["serie"], territory, q.years) if indicator["serie"] else []
+                name = vocabulary()["territorios"][territory]["nombre"]
+                label = f"{indicator['clave']} ({name})"
+                results = query(self.db, indicator["clave"], territory, q.years)
                 if not results:
                     answer.unknown.append(f"{label}: no hay serie en las fuentes")
-                for result in results:
-                    if result.points:
-                        answer.series.append(result)
-                    if result.missing:
-                        years = ", ".join(map(str, result.missing))
-                        start, end = result.coverage
+                    continue
+                main, *others = results
+                if main.points:
+                    answer.series.append(main)
+                    answer.contrast += [other for other in others if other.points]
+                if main.missing:
+                    excluded = self._excluded(main.indicator_id, territory) & set(main.missing)
+                    absent = [year for year in main.missing if year not in excluded]
+                    start, end = main.coverage
+                    if absent:
                         answer.unknown.append(
-                            f"{label}: sin dato en {years} ({result.source_id} cubre {start}–{end})"
+                            f"{label}: sin dato en {years_label(absent)} ({main.source_id} cubre {start}–{end})"
                         )
+                    if excluded:
+                        answer.unknown.append(
+                            f"{label}: {years_label(sorted(excluded))} excluido, {main.source_id} publica un cero imposible"
+                        )
+
+    def _excluded(self, indicator_id: str, territory: str) -> set[int]:
+        rows = self.db.execute(
+            "SELECT year FROM exclusions WHERE indicator_id = ? AND territory_id = ?", (indicator_id, territory)
+        )
+        return {row["year"] for row in rows}
 
     def _passages(self, answer: Answer) -> None:
         options = settings()["busqueda"]
@@ -121,18 +137,30 @@ def years_label(years: list[int]) -> str:
     return ", ".join(map(str, years))
 
 
+def render_series(s: SeriesResult) -> list[str]:
+    base = f" · año base {s.base_year}" if s.base_year else ""
+    group = " (agregado de la fuente; composición no detallada en el archivo)" if s.territory_kind == "agregado" else ""
+    years = [p.year for p in s.points]
+    lines = [f"{s.indicator} · {s.territory}{group} · {years_label(years)} · {s.unit}{base}"]
+    for p in s.points:
+        calculated = f" · calculado: {p.method}" if p.method else ""
+        lines.append(f"  {p.year}: {number(p.value)}   [{s.source_id}, {p.location}{calculated}]")
+    if change := s.change():
+        lines.append(f"  Variación entre {years[0]} y {years[-1]}: {number(change[0])} {change[1]} (calculada)")
+    lines.append(f"  Fuente: [{s.source_id}] {s.source}, {s.institution} · {s.path}\n")
+    return lines
+
+
 def render(answer: Answer) -> str:
     if answer.status == "sin_evidencia":
         return "\n".join([INSUFFICIENT_EVIDENCE + "."] + [f"  - {reason}" for reason in answer.unknown])
     lines = []
     for s in answer.series:
-        base = f" · año base {s.base_year}" if s.base_year else ""
-        years = [year for year, _, _ in s.points]
-        lines.append(f"{s.indicator} · {s.territory} · {years_label(years)} · {s.unit}{base}")
-        lines += [f"  {year}: {number(value)}   [{s.source_id}, {where}]" for year, value, where in s.points]
-        if change := s.change():
-            lines.append(f"  Variación entre {years[0]} y {years[-1]}: {number(change[0])} {change[1]} (calculada)")
-        lines.append(f"  Fuente: [{s.source_id}] {s.source}, {s.institution} · {s.path}\n")
+        lines += render_series(s)
+    if answer.contrast:
+        lines.append("Contraste con otras series (no se mezclan con las anteriores):")
+        for s in answer.contrast:
+            lines += ["  " + line for line in render_series(s)]
     for n, p in enumerate(answer.passages, 1):
         lines.append(f"({n}) [{p.source_id}] {p.title}, {p.institution} · {p.location}\n    {p.text}\n")
     if answer.unknown:

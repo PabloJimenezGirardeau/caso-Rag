@@ -20,3 +20,6 @@
 | 14 | Propuesta | Procedencia por archivo en `data/files.csv` | Una fuente puede tener varios archivos. La construcción comprueba la huella de cada uno. |
 | 15 | Acordada | Librerías y modelos solo dentro de `.venv` | El proyecto queda aislado del resto del equipo. |
 | 16 | Propuesta | `transformers` en lugar de `sentence-transformers` | El cálculo es el mismo. En el equipo de desarrollo, el Control de aplicaciones de Windows bloquea una librería de `scikit-learn`, de la que depende la segunda. No se ha desactivado esa protección. |
+| 17 | Propuesta | Los ceros imposibles se excluyen y se registran | El Banco Mundial publica un 0 en el comercio de Venezuela de 1991 a 2011: es un dato ausente. Se guarda en la tabla `exclusions` y se explica en la respuesta. |
+| 18 | Propuesta | Los valores calculados se marcan | La media anual y la inflación de FRED se calculan con los doce meses. Un año incompleto no se calcula. La respuesta indica el método. |
+| 19 | Propuesta | Una serie principal y las demás como contraste | La principal es la que tiene menos huecos y, a igualdad, la de mayor prioridad en `config/series.toml`. Nunca se mezclan variantes. |

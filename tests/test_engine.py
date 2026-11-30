@@ -10,6 +10,12 @@ from memoria_economica.retrieval.hybrid import fuse
 from memoria_economica.series.query import query
 
 
+def test_variants_are_never_mixed_and_the_most_complete_is_first(db):
+    main, other = query(db, "desempleo", "ESP", [2008, 2009])
+    assert (main.indicator_id, [p.value for p in main.points]) == ("bm_desempleo", [10.0, 18.0])
+    assert (other.indicator_id, [p.value for p in other.points]) == ("oit_desempleo", [18.5])
+
+
 def test_number_uses_spanish_format():
     assert number(3063.314) == "3 063,31"
 
@@ -20,8 +26,8 @@ def test_years_label_only_joins_consecutive_years():
 
 
 def test_change_in_points_for_rates_and_percent_for_levels(db):
-    assert query(db, "desempleo_nacional", "ESP", [2008, 2009])[0].change() == (8.0, "puntos porcentuales")
-    value, unit = query(db, "pib_real_por_habitante", "ESP", [2008, 2009])[0].change()
+    assert query(db, "desempleo", "ESP", [2008, 2009])[0].change() == (8.0, "puntos porcentuales")
+    value, unit = query(db, "pib_por_habitante", "ESP", [2008, 2009])[0].change()
     assert (round(value, 6), unit) == (-5.0, "%")
 
 
@@ -36,7 +42,13 @@ def test_missing_year_is_declared_not_invented(engine):
     answer = engine.ask("¿Cómo evolucionó el desempleo en España entre 2008 y 2010?")
     assert answer.status == "parcial"
     assert "sin dato en 2010" in render(answer)
-    assert [year for year, _, _ in answer.series[0].points] == [2008, 2009]
+    assert [p.year for p in answer.series[0].points] == [2008, 2009]
+
+
+def test_excluded_value_is_explained(engine):
+    text = render(engine.ask("¿Cuál era el PIB por habitante de España en 2009 y en 2010?"))
+    assert "2009: 95,00" in text
+    assert "2010 excluido, S01 publica un cero imposible" in text
 
 
 def test_abstains_with_the_exact_sentence(engine):
@@ -81,7 +93,7 @@ def test_spanish_unemployment_matches_the_official_values():
     """Valores de la API del Banco Mundial (SL.UEM.TOTL.NE.ZS), consultados el 2026-11-30."""
     official = {2008: 11.254, 2009: 17.857, 2010: 19.86, 2011: 21.39, 2012: 24.789, 2013: 26.094, 2014: 24.441, 2015: 22.057}
     answer = Engine(open_read_only(database_path())).ask("¿Cómo evolucionó el desempleo en España entre 2008 y 2015?")
-    assert {year: value for year, value, _ in answer.series[0].points} == pytest.approx(official, abs=5e-4)
+    assert {p.year: p.value for p in answer.series[0].points} == pytest.approx(official, abs=5e-4)
 
 
 @pytest.mark.skipif(

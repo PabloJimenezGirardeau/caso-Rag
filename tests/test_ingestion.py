@@ -4,7 +4,7 @@ import pytest
 
 from memoria_economica.ingestion.chunking import split
 from memoria_economica.ingestion.readers import Block, clean, read_document, read_transcript
-from memoria_economica.series.loaders import read_world_bank
+from memoria_economica.series.loaders import read_fred_annual, read_fred_inflation, read_fred_mean, read_world_bank
 
 
 def test_clean_joins_hyphenated_words():
@@ -43,7 +43,41 @@ def test_world_bank_empty_cell_is_missing_not_zero(tmp_path: Path):
         '"Spain","ESP","x","y","","11.25",\n',
         "utf-8-sig",
     )
-    observations = list(read_world_bank(path))
+    observations = list(read_world_bank(path, "x"))
     assert [(o.territory_id, o.year, o.value, o.location) for o in observations] == [
         ("ESP", 2008, 11.25, "fila 6, columna 2008")
     ]
+
+
+def test_world_bank_stops_if_the_indicator_is_not_the_expected(tmp_path: Path):
+    path = tmp_path / "bm.csv"
+    path.write_text(
+        '"Country Name","Country Code","Indicator Name","Indicator Code","2008",\n"Spain","ESP","GDP (constant 2020 US$)","y","1",\n',
+        "utf-8-sig",
+    )
+    with pytest.raises(ValueError):
+        list(read_world_bank(path, "GDP (constant 2015 US$)"))
+
+
+def monthly(path: Path, values: dict[int, list[float]]) -> Path:
+    lines = ["observation_date,X"]
+    lines += [f"{y}-{m:02d}-01,{v}" for y, vs in values.items() for m, v in enumerate(vs, 1)]
+    path.write_text("\n".join(lines) + "\n", "utf-8")
+    return path
+
+
+def test_fred_mean_skips_incomplete_years(tmp_path: Path):
+    path = monthly(tmp_path / "x.csv", {1930: [4.0] * 6 + [6.0] * 6, 1931: [9.0] * 11})
+    assert [(o.year, o.value, bool(o.method)) for o in read_fred_mean(path, "X")] == [(1930, 5.0, True)]
+
+
+def test_fred_inflation_uses_annual_means(tmp_path: Path):
+    path = monthly(tmp_path / "x.csv", {1920: [100.0] * 12, 1921: [90.0] * 12, 1923: [95.0] * 12})
+    result = [(o.year, round(o.value, 6)) for o in read_fred_inflation(path, "X")]
+    assert result == [(1921, -10.0)]  # 1923 no se calcula: falta 1922
+
+
+def test_fred_annual_rejects_monthly_data(tmp_path: Path):
+    path = monthly(tmp_path / "x.csv", {1930: [1.0] * 12})
+    with pytest.raises(ValueError):
+        list(read_fred_annual(path, "X"))

@@ -6,7 +6,7 @@ Combina dos vías: búsqueda en documentos históricos y consultas reproducibles
 
 ## Estado
 
-El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino por consola, con tres documentos y dos series. Combina búsqueda semántica y por palabras; todavía no usa LLM.
+El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino por consola, con tres documentos y las series del Banco Mundial, FRED y Maddison. Combina búsqueda semántica y por palabras; todavía no usa LLM.
 
 | Fase | Contenido | Estado |
 |---|---|---|
@@ -14,7 +14,7 @@ El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino
 | 1 | Preguntas de evaluación | En revisión |
 | 2 | Esqueleto mínimo de punta a punta | En curso |
 | 3 | Corpus: inventario, descarga y control de calidad | Inventario en revisión |
-| 4 | Series en base de datos | Pendiente |
+| 4 | Series en base de datos | En curso: Banco Mundial, FRED y Maddison |
 | 5 | Buscador: ajuste y umbral de abstención | Pendiente |
 | 6 | LLM y verificación de citas y cifras | Pendiente |
 | 7 | Interfaz web y registro | Pendiente |

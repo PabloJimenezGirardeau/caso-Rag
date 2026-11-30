@@ -41,6 +41,8 @@ Avisos:
 - El Banco Mundial (`S01`) publica dos tasas de desempleo, la nacional y la modelizada por la OIT. No se mezclan en una misma serie.
 - El WEO (`S02`) incluye previsiones. Solo se ha contado hasta 2025 y los últimos años pueden ser estimaciones.
 - La deuda del Banco Mundial es del gobierno central y no se usa para «Deuda pública».
+- La serie de deuda de FRED (`S10`) es la federal en manos del público, no la bruta: no se cuenta en este mapa.
+- El Banco Mundial no detalla en el archivo qué países forman la zona euro: falta documentarlo.
 - `S11` ofrece países de América Latina, no el agregado.
 - El periodo `2000–hoy` se considera completo si llega a 2024.
 
@@ -127,7 +129,7 @@ Avisos:
 | Territorio | 1900–1913 | 1914–1945 | 1946–1959 | 1960–1979 | 1980–1999 | 2000–hoy |
 |---|---|---|---|---|---|---|
 | España | S03, S04, S09? | S03*, S04*, S09? | S03, S04*, S09? | S03, S04*, S09? | S03, S02, S07*, S04 | S03, S02, S07, S04* |
-| EE. UU. | S04, S09? | S03*, S04, S10*, S09? | S03, S04, S10, S09? | S03, S04*, S10, S09? | S03, S04, S10, S09? | S03, S02*, S04*, S10 |
+| EE. UU. | S04, S09? | S03*, S04, S09? | S03, S04, S09? | S03, S04*, S09? | S03, S04, S09? | S03, S02*, S04* |
 | Alemania, Francia, Italia y Reino Unido | S03, S04, S09? | S03*, S04*, S09? | S03*, S04*, S09? | S03, S04*, S09? | S03, S02*, S07*, S04 | S03, S02, S07*, S04* |
 | Zona euro | hueco | hueco | hueco | hueco | S02*, S07* | S02, S07 |
 | Europa | hueco | hueco | hueco | hueco | S02*≈ | S02≈ |

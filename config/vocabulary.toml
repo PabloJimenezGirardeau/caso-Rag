@@ -1,60 +1,95 @@
 # Vocabulario con el que se reconocen indicadores y territorios en la pregunta.
-# "serie" es el identificador en la base de datos; vacío si aún no hay datos.
+# "clave" es el concepto con el que se buscan las series en la base de datos.
 
 [[indicador]]
 clave = "desempleo"
-serie = "desempleo_nacional"
 terminos = ["desempleo", "paro", "tasa de paro", "tasa de desempleo"]
 
 [[indicador]]
 clave = "pib_por_habitante"
-serie = "pib_real_por_habitante"
 terminos = ["pib por habitante", "pib real por habitante", "pib per capita", "pib real per capita", "renta per capita"]
 
 [[indicador]]
 clave = "pib_real"
-serie = ""
 terminos = ["pib real"]
 
 [[indicador]]
 clave = "pib_nominal"
-serie = ""
 terminos = ["pib nominal"]
 
 [[indicador]]
 clave = "crecimiento_pib"
-serie = ""
-terminos = ["crecimiento del pib", "crecio el pib", "crecimiento economico"]
+terminos = ["crecimiento del pib", "crecio el pib", "crecimiento economico", "crecimiento"]
 
 [[indicador]]
 clave = "inflacion"
-serie = ""
 terminos = ["inflacion", "ipc"]
 
 [[indicador]]
 clave = "deuda_publica"
-serie = ""
 terminos = ["deuda publica"]
 
 [[indicador]]
 clave = "comercio_exterior"
-serie = ""
-terminos = ["comercio exterior", "exportaciones", "importaciones"]
+terminos = ["comercio exterior"]
 
+[[indicador]]
+clave = "poblacion"
+terminos = ["poblacion"]
+
+# EUROPA, ASIA y AFRICA no tienen series todavía: se reconocen para poder declararlo.
 [territorios]
 ESP = { nombre = "España", terminos = ["espana"] }
 USA = { nombre = "Estados Unidos", terminos = ["estados unidos", "ee. uu.", "ee uu", "eeuu"] }
 DEU = { nombre = "Alemania", terminos = ["alemania"] }
 FRA = { nombre = "Francia", terminos = ["francia"] }
 ITA = { nombre = "Italia", terminos = ["italia"] }
-GBR = { nombre = "Reino Unido", terminos = ["reino unido"] }
+GBR = { nombre = "Reino Unido", terminos = ["reino unido", "gran bretana"] }
 GRC = { nombre = "Grecia", terminos = ["grecia"] }
 PRT = { nombre = "Portugal", terminos = ["portugal"] }
 IRL = { nombre = "Irlanda", terminos = ["irlanda"] }
+NLD = { nombre = "Países Bajos", terminos = ["paises bajos", "holanda"] }
+BEL = { nombre = "Bélgica", terminos = ["belgica"] }
+AUT = { nombre = "Austria", terminos = ["austria"] }
+CHE = { nombre = "Suiza", terminos = ["suiza"] }
+SWE = { nombre = "Suecia", terminos = ["suecia"] }
+NOR = { nombre = "Noruega", terminos = ["noruega"] }
+DNK = { nombre = "Dinamarca", terminos = ["dinamarca"] }
+FIN = { nombre = "Finlandia", terminos = ["finlandia"] }
+POL = { nombre = "Polonia", terminos = ["polonia"] }
+HUN = { nombre = "Hungría", terminos = ["hungria"] }
+TUR = { nombre = "Turquía", terminos = ["turquia"] }
+RUS = { nombre = "Rusia", terminos = ["rusia"] }
 JPN = { nombre = "Japón", terminos = ["japon"] }
 CHN = { nombre = "China", terminos = ["china"] }
+IND = { nombre = "India", terminos = ["india"] }
+KOR = { nombre = "Corea del Sur", terminos = ["corea del sur"] }
+IDN = { nombre = "Indonesia", terminos = ["indonesia"] }
+THA = { nombre = "Tailandia", terminos = ["tailandia"] }
+SAU = { nombre = "Arabia Saudí", terminos = ["arabia saudi", "arabia saudita"] }
+IRN = { nombre = "Irán", terminos = ["iran"] }
+ISR = { nombre = "Israel", terminos = ["israel"] }
+EGY = { nombre = "Egipto", terminos = ["egipto"] }
+ZAF = { nombre = "Sudáfrica", terminos = ["sudafrica"] }
+NGA = { nombre = "Nigeria", terminos = ["nigeria"] }
+ETH = { nombre = "Etiopía", terminos = ["etiopia"] }
+MAR = { nombre = "Marruecos", terminos = ["marruecos"] }
+CAN = { nombre = "Canadá", terminos = ["canada"] }
+AUS = { nombre = "Australia", terminos = ["australia"] }
 ARG = { nombre = "Argentina", terminos = ["argentina"] }
 BRA = { nombre = "Brasil", terminos = ["brasil"] }
 MEX = { nombre = "México", terminos = ["mexico"] }
 CHL = { nombre = "Chile", terminos = ["chile"] }
-ETH = { nombre = "Etiopía", terminos = ["etiopia"] }
+COL = { nombre = "Colombia", terminos = ["colombia"] }
+PER = { nombre = "Perú", terminos = ["peru"] }
+URY = { nombre = "Uruguay", terminos = ["uruguay"] }
+VEN = { nombre = "Venezuela", terminos = ["venezuela"] }
+BOL = { nombre = "Bolivia", terminos = ["bolivia"] }
+SUN = { nombre = "Unión Soviética", terminos = ["union sovietica", "urss"] }
+EMU = { nombre = "Zona euro", terminos = ["zona euro", "area del euro", "eurozona"] }
+EUU = { nombre = "Unión Europea", terminos = ["union europea"] }
+LCN = { nombre = "América Latina y el Caribe", terminos = ["america latina", "latinoamerica"] }
+WLD = { nombre = "Mundo", terminos = ["mundo", "mundial", "a nivel global"] }
+EUROPA = { nombre = "Europa", terminos = ["europa"] }
+ASIA = { nombre = "Asia", terminos = ["asia"] }
+AFRICA = { nombre = "África", terminos = ["africa"] }

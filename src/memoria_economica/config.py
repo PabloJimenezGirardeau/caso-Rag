@@ -22,6 +22,11 @@ def vocabulary() -> dict:
     return _load("vocabulary.toml")
 
 
+@lru_cache(maxsize=1)
+def series_config() -> list[dict]:
+    return _load("series.toml")["serie"]
+
+
 def database_path() -> Path:
     return ROOT / settings()["rutas"]["base_datos"]
 

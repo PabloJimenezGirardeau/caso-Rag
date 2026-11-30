@@ -1,16 +1,93 @@
 # Descargas automáticas. Cada entrada corresponde a una fuente de data/inventory.csv.
-# "ruta" es relativa a data/raw. "miembro" extrae un único fichero de un zip.
+# "ruta" es relativa a data/raw. "miembros" extrae del zip los ficheros con ese prefijo.
+
+# --- Banco Mundial: todos los países y agregados ---
 
 [[descarga]]
 fuente_id = "S01"
-url = "https://api.worldbank.org/v2/country/ESP/indicator/SL.UEM.TOTL.NE.ZS?downloadformat=csv"
-ruta = "series/bm_paro_nacional_esp.csv"
-miembro = "API_"
+url = "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv"
+miembros = { "API_" = "series/bm/NY.GDP.MKTP.CD.csv", "Metadata_Indicator" = "series/bm/NY.GDP.MKTP.CD.meta.csv", "Metadata_Country" = "series/bm/paises.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD?downloadformat=csv"
+miembros = { "API_" = "series/bm/NY.GDP.MKTP.KD.csv", "Metadata_Indicator" = "series/bm/NY.GDP.MKTP.KD.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv"
+miembros = { "API_" = "series/bm/NY.GDP.MKTP.KD.ZG.csv", "Metadata_Indicator" = "series/bm/NY.GDP.MKTP.KD.ZG.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.KD?downloadformat=csv"
+miembros = { "API_" = "series/bm/NY.GDP.PCAP.KD.csv", "Metadata_Indicator" = "series/bm/NY.GDP.PCAP.KD.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv"
+miembros = { "API_" = "series/bm/FP.CPI.TOTL.ZG.csv", "Metadata_Indicator" = "series/bm/FP.CPI.TOTL.ZG.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/SL.UEM.TOTL.NE.ZS?downloadformat=csv"
+miembros = { "API_" = "series/bm/SL.UEM.TOTL.NE.ZS.csv", "Metadata_Indicator" = "series/bm/SL.UEM.TOTL.NE.ZS.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/SL.UEM.TOTL.ZS?downloadformat=csv"
+miembros = { "API_" = "series/bm/SL.UEM.TOTL.ZS.csv", "Metadata_Indicator" = "series/bm/SL.UEM.TOTL.ZS.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/NE.TRD.GNFS.ZS?downloadformat=csv"
+miembros = { "API_" = "series/bm/NE.TRD.GNFS.ZS.csv", "Metadata_Indicator" = "series/bm/NE.TRD.GNFS.ZS.meta.csv" }
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv"
+miembros = { "API_" = "series/bm/SP.POP.TOTL.csv", "Metadata_Indicator" = "series/bm/SP.POP.TOTL.meta.csv" }
+
+# --- FRED: Estados Unidos ---
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPCA"
+ruta = "series/fred/GDPCA.csv"
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1A225NBEA"
+ruta = "series/fred/A191RL1A225NBEA.csv"
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS"
+ruta = "series/fred/CPIAUCNS.csv"
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE"
+ruta = "series/fred/UNRATE.csv"
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR"
+ruta = "series/fred/M0892AUSM156SNBR.csv"
+
+[[descarga]]
+fuente_id = "S10"
+url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FYPUGDA188S"
+ruta = "series/fred/FYPUGDA188S.csv"
+
+# --- Otras series ---
 
 [[descarga]]
 fuente_id = "S08"
 url = "https://dataverse.nl/api/access/datafile/421302"
 ruta = "series/maddison_2023.xlsx"
+
+# --- Documentos ---
 
 [[descarga]]
 fuente_id = "D13"

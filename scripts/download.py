@@ -51,6 +51,21 @@ def write_records(records: dict[str, dict[str, str]]) -> None:
         writer.writerows(sorted(records.values(), key=lambda r: (r["fuente_id"], r["ruta"])))
 
 
+def save(records: dict[str, dict[str, str]], item: dict, path: Path, content: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(content)
+    relative = path.relative_to(ROOT).as_posix()
+    records[relative] = {
+        "fuente_id": item["fuente_id"],
+        "ruta": relative,
+        "url_descarga": item["url"],
+        "fecha_descarga": date.today().isoformat(),
+        "bytes": str(len(content)),
+        "sha256": hashlib.sha256(content).hexdigest(),
+    }
+    print(f"{item['fuente_id']}: {len(content):,} bytes en {relative}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     wanted = set(sys.argv[1:])
@@ -59,26 +74,16 @@ def main() -> None:
     for item in config["descarga"]:
         if wanted and item["fuente_id"] not in wanted:
             continue
-        path = RAW / item["ruta"]
-        relative = path.relative_to(ROOT).as_posix()
-        if path.exists() and relative in records:
-            print(f"{item['fuente_id']}: ya descargado {relative}")
+        # Un zip puede aportar varios ficheros; el resto de descargas, uno.
+        targets = item.get("miembros") or {"": item["ruta"]}
+        paths = {prefix: RAW / name for prefix, name in targets.items()}
+        if all(p.exists() and p.relative_to(ROOT).as_posix() in records for p in paths.values()):
+            print(f"{item['fuente_id']}: ya descargado {', '.join(targets.values())}")
             continue
         content = fetch(item["url"])
-        if "miembro" in item:
-            content = extract_member(content, item["miembro"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(content)
-        records[relative] = {
-            "fuente_id": item["fuente_id"],
-            "ruta": relative,
-            "url_descarga": item["url"],
-            "fecha_descarga": date.today().isoformat(),
-            "bytes": str(len(content)),
-            "sha256": hashlib.sha256(content).hexdigest(),
-        }
+        for prefix, path in paths.items():
+            save(records, item, path, extract_member(content, prefix) if prefix else content)
         write_records(records)
-        print(f"{item['fuente_id']}: {len(content):,} bytes en {relative}")
 
 
 if __name__ == "__main__":

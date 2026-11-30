@@ -4,18 +4,14 @@ import csv
 import hashlib
 import sys
 
-from memoria_economica.config import ROOT, database_path, settings, vocabulary
+from memoria_economica.config import ROOT, database_path, series_config, settings, vocabulary
 from memoria_economica.database import create
 from memoria_economica.ingestion.chunking import split
 from memoria_economica.ingestion.readers import read_document
 from memoria_economica.retrieval.embeddings import count_tokens, embed
-from memoria_economica.series.loaders import GDP_PER_CAPITA, UNEMPLOYMENT, read_maddison, read_world_bank
+from memoria_economica.series.loaders import READERS, read_world_bank_kinds
 
-# Cómo se lee cada serie. Los documentos se leen según su extensión.
-SERIES = {
-    "data/raw/series/bm_paro_nacional_esp.csv": (UNEMPLOYMENT, read_world_bank),
-    "data/raw/series/maddison_2023.xlsx": (GDP_PER_CAPITA, read_maddison),
-}
+TERRITORIES = "data/raw/series/bm/paises.csv"
 
 
 def read_table(name: str) -> list[dict[str, str]]:
@@ -23,29 +19,60 @@ def read_table(name: str) -> list[dict[str, str]]:
         return list(csv.DictReader(file, delimiter=";"))
 
 
-def load_series(db, record: dict[str, str]) -> int:
-    indicator, reader = SERIES[record["ruta"]]
+def load_files(db) -> list[dict[str, str]]:
+    """Registra fuentes y archivos tras comprobar que cada archivo es el que se descargó."""
+    inventory = {row["fuente_id"]: row for row in read_table("data/inventory.csv")}
+    records = read_table("data/files.csv")
+    for record in records:
+        digest = hashlib.sha256((ROOT / record["ruta"]).read_bytes()).hexdigest()
+        if digest != record["sha256"]:
+            raise ValueError(f"La huella de {record['ruta']} no coincide con data/files.csv.")
+        source = inventory[record["fuente_id"]]
+        db.execute(
+            "INSERT OR IGNORE INTO sources VALUES (?, ?, ?, ?)",
+            (record["fuente_id"], source["titulo"], source["autor_institucion"], source["url"]),
+        )
+        db.execute(
+            "INSERT INTO files VALUES (?, ?, ?, ?)",
+            (record["ruta"], record["fuente_id"], record["fecha_descarga"], record["sha256"]),
+        )
+    return records
+
+
+def load_series(db, serie: dict, kinds: dict[str, str]) -> None:
     db.execute(
-        "INSERT OR IGNORE INTO indicators VALUES (?, ?, ?, ?, ?)",
-        (indicator.indicator_id, indicator.name, indicator.unit, indicator.kind, indicator.base_year),
+        "INSERT INTO indicators VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (serie["id"], serie["concepto"], serie["nombre"], serie["original"], serie["unidad"],
+         serie["tipo"], serie.get("anio_base"), serie["prioridad"]),
     )
-    count = 0
-    for o in reader(ROOT / record["ruta"]):
+    names = vocabulary()["territorios"]
+    loaded = excluded = 0
+    for o in READERS[serie["lector"]](ROOT / serie["ruta"], serie["original"]):
         # Nombre en español si se conoce; si no, el de la fuente.
-        name = vocabulary()["territorios"].get(o.territory_id, {}).get("nombre", o.territory)
-        db.execute("INSERT OR IGNORE INTO territories VALUES (?, ?)", (o.territory_id, name))
+        name = names.get(o.territory_id, {}).get("nombre", o.territory)
+        db.execute(
+            "INSERT OR IGNORE INTO territories VALUES (?, ?, ?)",
+            (o.territory_id, name, kinds.get(o.territory_id, "pais")),
+        )
+        if o.value == 0 and serie.get("cero") == "imposible":
+            db.execute(
+                "INSERT INTO exclusions VALUES (?, ?, ?, ?, ?, ?)",
+                (serie["id"], o.territory_id, o.year, serie["ruta"], o.location, "cero imposible: dato ausente"),
+            )
+            excluded += 1
+            continue
         db.execute(
             """INSERT INTO observations
-               (indicator_id, source_id, territory_id, year, value, path, location)
-               VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            (indicator.indicator_id, record["fuente_id"], o.territory_id, o.year, o.value,
-             record["ruta"], o.location),
+               (indicator_id, source_id, territory_id, year, value, path, location, method)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (serie["id"], serie["fuente"], o.territory_id, o.year, o.value, serie["ruta"], o.location, o.method),
         )
-        count += 1
-    return count
+        loaded += 1
+    note = f", {excluded} excluidas" if excluded else ""
+    print(f"{serie['fuente']} {serie['id']}: {loaded:,} observaciones{note}")
 
 
-def load_document(db, record: dict[str, str]) -> int:
+def load_document(db, record: dict[str, str]) -> None:
     options = settings()["chunks"]
     count = 0
     for block in read_document(ROOT / record["ruta"]):
@@ -55,7 +82,7 @@ def load_document(db, record: dict[str, str]) -> int:
                 (record["fuente_id"], record["ruta"], chunk.location, chunk.text),
             )
             count += 1
-    return count
+    print(f"{record['fuente_id']}: {count:,} trozos")
 
 
 def load_embeddings(db) -> None:
@@ -74,27 +101,15 @@ def load_embeddings(db) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    inventory = {row["fuente_id"]: row for row in read_table("data/inventory.csv")}
     db = create(database_path())
     with db:
-        for record in read_table("data/files.csv"):
-            # Si el archivo no es el que se descargó, se detiene: la procedencia dejaría de ser cierta.
-            digest = hashlib.sha256((ROOT / record["ruta"]).read_bytes()).hexdigest()
-            if digest != record["sha256"]:
-                raise ValueError(f"La huella de {record['ruta']} no coincide con data/files.csv.")
-            source = inventory[record["fuente_id"]]
-            db.execute(
-                "INSERT OR IGNORE INTO sources VALUES (?, ?, ?, ?)",
-                (record["fuente_id"], source["titulo"], source["autor_institucion"], source["url"]),
-            )
-            db.execute(
-                "INSERT INTO files VALUES (?, ?, ?, ?)",
-                (record["ruta"], record["fuente_id"], record["fecha_descarga"], record["sha256"]),
-            )
-            if record["ruta"] in SERIES:
-                print(f"{record['fuente_id']}: {load_series(db, record):,} observaciones")
-            else:
-                print(f"{record['fuente_id']}: {load_document(db, record):,} trozos")
+        records = load_files(db)
+        kinds = read_world_bank_kinds(ROOT / TERRITORIES)
+        for serie in series_config():
+            load_series(db, serie, kinds)
+        for record in records:
+            if record["ruta"].startswith("data/raw/documentos/"):
+                load_document(db, record)
         load_embeddings(db)
     db.close()
 

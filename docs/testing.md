@@ -31,3 +31,18 @@ Corpus: tres documentos (D13, D23, D24) y dos series (S01 y S08; 14.772 observac
 - El límite de 128 tokens obliga a trozos de unas 75 palabras con este modelo. Los mayores exigen otro.
 - **La similitud tampoco basta para abstenerse.** Preguntas sin respuesta como Q37 (0,71), Q39 (0,72) y Q33 (0,72) puntúan más que otras que sí la tendrán, como Q03 (0,44). Mide si el tema se parece, no si el texto contesta. La abstención necesitará algo más: que el LLM juzgue si la evidencia responde y que el verificador lo compruebe.
 - No se ha movido ningún umbral para que pase una prueba.
+
+## Series, tanda 1 (fase 4, 2026-11-30)
+
+Banco Mundial (nueve indicadores), FRED (seis series) y Maddison: 128.071 observaciones en SQLite y 21 excluidas.
+
+| Comprobación | Resultado |
+|---|---|
+| 20 valores al azar (semilla 20261130) | 20 de 20 coinciden: 14 del Banco Mundial contra su API JSON, 3 de Maddison contra otra hoja del mismo archivo y 3 de FRED contra su web |
+| Inflación de EE. UU. calculada con FRED frente a la del Banco Mundial, 65 años | Idéntica. Confirma el cálculo, no es un contraste independiente: usan el mismo IPC |
+| Paro de EE. UU., media de FRED frente a la estimación nacional del Banco Mundial | Diferencia media de 0,02 puntos; máxima, 0,08 |
+| Crecimiento de EE. UU., FRED frente al Banco Mundial | Diferencia media de 0,04 puntos; máxima, 0,3 en 1961 |
+
+Preguntas numéricas de ajuste (10): siete completas (Q14, Q17, Q18, Q19, Q21, Q22, Q23), una parcial (Q16, faltan Europa y Asia) y dos sin cifras (Q15, el periodo no es explícito; Q20, falta la deuda del FMI). «Completa» significa que devuelve todos los datos pedidos, no que se haya evaluado la respuesta.
+
+Limitaciones: la composición de la zona euro no consta en el archivo del Banco Mundial; los periodos implícitos («durante la pandemia») no se interpretan todavía.

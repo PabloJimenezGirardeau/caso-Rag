@@ -29,9 +29,18 @@ def _pattern(term: str) -> str:
     return rf"(?<!\w){re.escape(term)}(?!\w)"
 
 
+DECADES = {
+    "veinte": 1920, "treinta": 1930, "cuarenta": 1940, "cincuenta": 1950,
+    "sesenta": 1960, "setenta": 1970, "ochenta": 1980, "noventa": 1990,
+}
+
+
 def find_years(text: str) -> list[int]:
-    """Rangos («entre 2008 y 2015», «2008-2015») y años sueltos."""
+    """Rangos («entre 2008 y 2015», «2008-2015»), décadas y años sueltos."""
     years: set[int] = set()
+    for name in re.findall(r"anos (\w+)", text):
+        if name in DECADES:
+            years.update(range(DECADES[name], DECADES[name] + 10))
     for pattern in RANGES:
         for start, end in re.findall(pattern, text):
             if int(start) <= int(end):
@@ -42,6 +51,8 @@ def find_years(text: str) -> list[int]:
 
 def classify(question: str) -> Query:
     text = normalize(question)
+    # «Guerra Mundial» no es una pregunta sobre el mundo.
+    places = text.replace("guerra mundial", "guerra")
     indicators: list[dict] = []
     rest = text
     # Los términos más largos primero: «pib real por habitante» antes que «pib real».
@@ -54,7 +65,7 @@ def classify(question: str) -> Query:
     territories = [
         code
         for code, item in vocabulary()["territorios"].items()
-        if any(re.search(_pattern(name), text) for name in item["terminos"])
+        if any(re.search(_pattern(name), places) for name in item["terminos"])
     ]
     years = find_years(text)
     if not indicators:

@@ -12,10 +12,14 @@ CREATE TABLE files (
     downloaded_on TEXT NOT NULL, sha256 TEXT NOT NULL
 );
 CREATE TABLE indicators (
-    indicator_id TEXT PRIMARY KEY, name TEXT NOT NULL, unit TEXT NOT NULL,
-    kind TEXT NOT NULL CHECK (kind IN ('tasa', 'nivel')), base_year INTEGER
+    indicator_id TEXT PRIMARY KEY, concept TEXT NOT NULL, name TEXT NOT NULL,
+    original_name TEXT NOT NULL, unit TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('tasa', 'nivel')), base_year INTEGER, priority INTEGER NOT NULL
 );
-CREATE TABLE territories (territory_id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE territories (
+    territory_id TEXT PRIMARY KEY, name TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('pais', 'agregado'))
+);
 CREATE TABLE observations (
     observation_id INTEGER PRIMARY KEY,
     indicator_id TEXT NOT NULL REFERENCES indicators,
@@ -23,7 +27,13 @@ CREATE TABLE observations (
     territory_id TEXT NOT NULL REFERENCES territories,
     year INTEGER NOT NULL, value REAL NOT NULL,
     path TEXT NOT NULL REFERENCES files, location TEXT NOT NULL,
+    method TEXT NOT NULL DEFAULT '',  -- vacío: valor publicado; si no, cómo se ha calculado
     UNIQUE (indicator_id, source_id, territory_id, year)
+);
+CREATE INDEX observations_lookup ON observations (territory_id, indicator_id, year);
+CREATE TABLE exclusions (
+    indicator_id TEXT NOT NULL REFERENCES indicators, territory_id TEXT NOT NULL REFERENCES territories,
+    year INTEGER NOT NULL, path TEXT NOT NULL REFERENCES files, location TEXT NOT NULL, reason TEXT NOT NULL
 );
 CREATE TABLE chunks (
     chunk_id INTEGER PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources,
