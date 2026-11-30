@@ -1,0 +1,60 @@
+# Vocabulario con el que se reconocen indicadores y territorios en la pregunta.
+# "serie" es el identificador en la base de datos; vacío si aún no hay datos.
+
+[[indicador]]
+clave = "desempleo"
+serie = "desempleo_nacional"
+terminos = ["desempleo", "paro", "tasa de paro", "tasa de desempleo"]
+
+[[indicador]]
+clave = "pib_por_habitante"
+serie = "pib_real_por_habitante"
+terminos = ["pib por habitante", "pib real por habitante", "pib per capita", "pib real per capita", "renta per capita"]
+
+[[indicador]]
+clave = "pib_real"
+serie = ""
+terminos = ["pib real"]
+
+[[indicador]]
+clave = "pib_nominal"
+serie = ""
+terminos = ["pib nominal"]
+
+[[indicador]]
+clave = "crecimiento_pib"
+serie = ""
+terminos = ["crecimiento del pib", "crecio el pib", "crecimiento economico"]
+
+[[indicador]]
+clave = "inflacion"
+serie = ""
+terminos = ["inflacion", "ipc"]
+
+[[indicador]]
+clave = "deuda_publica"
+serie = ""
+terminos = ["deuda publica"]
+
+[[indicador]]
+clave = "comercio_exterior"
+serie = ""
+terminos = ["comercio exterior", "exportaciones", "importaciones"]
+
+[territorios]
+ESP = { nombre = "España", terminos = ["espana"] }
+USA = { nombre = "Estados Unidos", terminos = ["estados unidos", "ee. uu.", "ee uu", "eeuu"] }
+DEU = { nombre = "Alemania", terminos = ["alemania"] }
+FRA = { nombre = "Francia", terminos = ["francia"] }
+ITA = { nombre = "Italia", terminos = ["italia"] }
+GBR = { nombre = "Reino Unido", terminos = ["reino unido"] }
+GRC = { nombre = "Grecia", terminos = ["grecia"] }
+PRT = { nombre = "Portugal", terminos = ["portugal"] }
+IRL = { nombre = "Irlanda", terminos = ["irlanda"] }
+JPN = { nombre = "Japón", terminos = ["japon"] }
+CHN = { nombre = "China", terminos = ["china"] }
+ARG = { nombre = "Argentina", terminos = ["argentina"] }
+BRA = { nombre = "Brasil", terminos = ["brasil"] }
+MEX = { nombre = "México", terminos = ["mexico"] }
+CHL = { nombre = "Chile", terminos = ["chile"] }
+ETH = { nombre = "Etiopía", terminos = ["etiopia"] }

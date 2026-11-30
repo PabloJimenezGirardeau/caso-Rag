@@ -4,12 +4,19 @@ version = "0.1.0"
 description = "Asistente RAG de historia económica (1900-actualidad) con evidencias verificables."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["pypdf (>=7.2.0,<8.0.0)", "openpyxl (>=3.1.5,<4.0.0)", "torch (>=2.15,<3)", "numpy (>=2.5.5,<3.0.0)", "transformers (>=5.24,<6)"]
 
 [tool.poetry]
-# Se activará el modo paquete cuando exista src/memoria_economica.
-package-mode = false
+packages = [{ include = "memoria_economica", from = "src" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)"
+]

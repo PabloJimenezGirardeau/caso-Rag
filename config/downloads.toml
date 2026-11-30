@@ -1,0 +1,28 @@
+# Descargas automáticas. Cada entrada corresponde a una fuente de data/inventory.csv.
+# "ruta" es relativa a data/raw. "miembro" extrae un único fichero de un zip.
+
+[[descarga]]
+fuente_id = "S01"
+url = "https://api.worldbank.org/v2/country/ESP/indicator/SL.UEM.TOTL.NE.ZS?downloadformat=csv"
+ruta = "series/bm_paro_nacional_esp.csv"
+miembro = "API_"
+
+[[descarga]]
+fuente_id = "S08"
+url = "https://dataverse.nl/api/access/datafile/421302"
+ruta = "series/maddison_2023.xlsx"
+
+[[descarga]]
+fuente_id = "D13"
+url = "https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis"
+ruta = "documentos/roosevelt_1933_fireside_chat_1.html"
+
+[[descarga]]
+fuente_id = "D23"
+url = "https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf"
+ruta = "documentos/bde_malo_de_molina_2019.pdf"
+
+[[descarga]]
+fuente_id = "D24"
+url = "https://digitallibrary.un.org/record/1298629/files/E_2017_50-ES.pdf"
+ruta = "documentos/onu_wess_2017_es.pdf"

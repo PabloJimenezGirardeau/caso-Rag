@@ -1,0 +1,25 @@
+# Valores provisionales del esqueleto. Se ajustarán en la fase 5.
+
+[chunks]
+# El modelo de embeddings recorta a 128 tokens: con más palabras se indexaría incompleto.
+palabras = 75
+solapamiento = 15
+
+[busqueda]
+resultados = 4
+# Candidatos que aporta cada buscador antes de fusionarlos.
+candidatos = 20
+constante_rrf = 60
+k1 = 1.5
+b = 0.75
+# Similitud coseno mínima del mejor trozo para responder. Sin calibrar.
+similitud_minima = 0.5
+
+[embeddings]
+modelo = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# Versión exacta del modelo, para que los resultados se puedan repetir.
+revision = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+max_tokens = 128
+
+[rutas]
+base_datos = "data/processed/memoria.db"

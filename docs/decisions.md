@@ -16,3 +16,7 @@
 | 10 | Pendiente | LLM: local o por API | El enunciado exige un único modelo en todo el flujo. |
 | 11 | Acordada | 11 conjuntos de series de 8 proveedores, con una principal y una de contraste | Elegidos por cobertura comprobada. FMI y ONU se incluyen por su cobertura de deuda y de agregados continentales. |
 | 12 | Propuesta | Material del FMI: descargas puntuales, sin redistribuir los textos | Sus condiciones prohíben la descarga masiva automatizada y el entrenamiento de LLM sin permiso. Si el LLM es por API, debe ser uno que no entrene con lo que se le envía. |
+| 13 | Acordada | Esqueleto de punta a punta antes de descargar todo el corpus | Detecta pronto los problemas de encaje. Resultados en `docs/testing.md`. |
+| 14 | Propuesta | Procedencia por archivo en `data/files.csv` | Una fuente puede tener varios archivos. La construcción comprueba la huella de cada uno. |
+| 15 | Acordada | Librerías y modelos solo dentro de `.venv` | El proyecto queda aislado del resto del equipo. |
+| 16 | Propuesta | `transformers` en lugar de `sentence-transformers` | El cálculo es el mismo. En el equipo de desarrollo, el Control de aplicaciones de Windows bloquea una librería de `scikit-learn`, de la que depende la segunda. No se ha desactivado esa protección. |

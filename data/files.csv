@@ -1,0 +1,6 @@
+fuente_id;ruta;url_descarga;fecha_descarga;bytes;sha256
+D13;data/raw/documentos/roosevelt_1933_fireside_chat_1.html;https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis;2026-11-30;61358;844d4a88d4370afde04c0bbf8f02d2454184af06c5a93275e552a4cdd11b3e95
+D23;data/raw/documentos/bde_malo_de_molina_2019.pdf;https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf;2026-11-30;176081;a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0
+D24;data/raw/documentos/onu_wess_2017_es.pdf;https://digitallibrary.un.org/record/1298629/files/E_2017_50-ES.pdf;2026-11-30;427637;238d3008b9ce3b4fa3c00ca9fa05bee59d57f6b1fdc7ecbd7e3e89aef54583d5
+S01;data/raw/series/bm_paro_nacional_esp.csv;https://api.worldbank.org/v2/country/ESP/indicator/SL.UEM.TOTL.NE.ZS?downloadformat=csv;2026-11-30;1225;45785de4880228fb2292574fd7d48b49ff64e5f9170f11a6c00da85f096c11d5
+S08;data/raw/series/maddison_2023.xlsx;https://dataverse.nl/api/access/datafile/421302;2026-11-30;4903804;ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6
