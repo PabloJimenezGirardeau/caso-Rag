@@ -96,11 +96,12 @@ def test_spanish_unemployment_matches_the_official_values():
     assert {p.year: p.value for p in answer.series[0].points} == pytest.approx(official, abs=5e-4)
 
 
-@pytest.mark.skipif(
-    not (database_path().exists() and (model_path() / "model.safetensors").exists()),
-    reason="requiere scripts/download_model.py y scripts/build.py",
-)
-def test_spanish_question_finds_english_speech():
-    engine = Engine(open_read_only(database_path()))
-    index, _ = embeddings.search(engine.vectors, "¿Qué anunció Roosevelt sobre los bancos en marzo de 1933?", 1)[0]
-    assert engine.chunks[index]["source_id"] == "D13"
+@pytest.mark.skipif(not (model_path() / "model.safetensors").exists(), reason="requiere scripts/download_model.py")
+def test_spanish_question_is_closer_to_the_english_answer_than_to_an_unrelated_spanish_text():
+    """El modelo cruza idiomas. Frases fijas: no depende de qué documentos haya en el corpus."""
+    question, english, unrelated = embeddings.embed([
+        "¿Qué anunció Roosevelt sobre los bancos en marzo de 1933?",
+        "In March 1933 President Roosevelt announced that the banks would reopen after the banking holiday.",
+        "La cosecha de trigo de Castilla fue abundante gracias a las lluvias de primavera.",
+    ])
+    assert question @ english > question @ unrelated + 0.2
