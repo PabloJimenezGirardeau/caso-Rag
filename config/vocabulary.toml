@@ -87,11 +87,18 @@ URY = { nombre = "Uruguay", terminos = ["uruguay"] }
 VEN = { nombre = "Venezuela", terminos = ["venezuela"] }
 BOL = { nombre = "Bolivia", terminos = ["bolivia"] }
 SUN = { nombre = "Unión Soviética", terminos = ["union sovietica", "urss"] }
-EMU = { nombre = "Zona euro", terminos = ["zona euro", "area del euro", "eurozona"] , ids = ["EMU", "EA20", "EA21", "EA"] }
-EUU = { nombre = "Unión Europea", terminos = ["union europea"] , ids = ["EUU", "EU27_2020"] }
-LCN = { nombre = "América Latina y el Caribe", terminos = ["america latina", "latinoamerica"] , ids = ["LCN", "M49_419"] }
-WLD = { nombre = "Mundo", terminos = ["mundo", "mundial", "a nivel global"] , ids = ["WLD", "M49_001"] }
+EMU = { nombre = "Zona euro", terminos = ["zona euro", "area del euro", "eurozona"] , ids = ["EMU", "EA20", "EA21", "EA", "FMI_G163"] }
+EUU = { nombre = "Unión Europea", terminos = ["union europea"] , ids = ["EUU", "EU27_2020", "FMI_G998"] }
+LCN = { nombre = "América Latina y el Caribe", terminos = ["america latina", "latinoamerica"] , ids = ["LCN", "M49_419", "FMI_G205"] }
+WLD = { nombre = "Mundo", terminos = ["mundo", "mundial", "a nivel global"] , ids = ["WLD", "M49_001", "FMI_G001"] }
 EUROPA = { nombre = "Europa", terminos = ["europa"] , ids = ["M49_150"] }
 ASIA = { nombre = "Asia", terminos = ["asia"] , ids = ["M49_142"] }
 AFRICA = { nombre = "África", terminos = ["africa"] , ids = ["M49_002"] }
 OCEANIA = { nombre = "Oceanía", terminos = ["oceania"], ids = ["M49_009"] }
+AVANZADAS = { nombre = "Economías avanzadas (FMI)", terminos = ["economias avanzadas", "paises avanzados", "paises desarrollados"], ids = ["FMI_G110"] }
+G7 = { nombre = "G7 (FMI)", terminos = ["g7", "g-7"], ids = ["FMI_G119"] }
+EMERGENTES = { nombre = "Economías emergentes y en desarrollo (FMI)", terminos = ["economias emergentes", "emergentes y en desarrollo", "paises en desarrollo"], ids = ["FMI_G200"] }
+ORIENTE_MEDIO = { nombre = "Oriente Medio y Asia Central (FMI)", terminos = ["oriente medio", "oriente proximo"], ids = ["FMI_G400"] }
+ASIA_EMERGENTE = { nombre = "Asia emergente y en desarrollo (FMI)", terminos = ["asia emergente", "asia en desarrollo"], ids = ["FMI_G505"] }
+AFRICA_SUBSAHARIANA = { nombre = "África subsahariana (FMI)", terminos = ["africa subsahariana"], ids = ["FMI_G603"] }
+EUROPA_EMERGENTE = { nombre = "Europa emergente y en desarrollo (FMI)", terminos = ["europa emergente", "europa en desarrollo"], ids = ["FMI_G903"] }

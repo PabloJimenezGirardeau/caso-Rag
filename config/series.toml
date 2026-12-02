@@ -304,7 +304,7 @@ original = "debtgdp"
 nombre = "Deuda pública"
 unidad = "% del PIB"
 tipo = "tasa"
-prioridad = 3
+prioridad = 4
 
 [[serie]]
 id = "jst_comercio"
@@ -381,3 +381,64 @@ unidad = "% de la población activa"
 tipo = "tasa"
 prioridad = 4
 
+# --- FMI: World Economic Outlook (octubre de 2026) y Public Finances in Modern History ---
+
+[[serie]]
+id = "fmi_weo_desempleo"
+concepto = "desempleo"
+fuente = "S02"
+lector = "weo"
+ruta = "data/raw/series/fmi/s02_manual.csv"
+original = "LUR|Unemployment rate"
+nombre = "Tasa de desempleo"
+unidad = "% de la población activa"
+tipo = "tasa"
+prioridad = 5
+
+[[serie]]
+id = "fmi_weo_inflacion"
+concepto = "inflacion"
+fuente = "S02"
+lector = "weo"
+ruta = "data/raw/series/fmi/s02_manual.csv"
+original = "PCPIPCH|All Items, Consumer price index (CPI), Period average, percent change"
+nombre = "Inflación media anual (IPC)"
+unidad = "%"
+tipo = "tasa"
+prioridad = 5
+
+[[serie]]
+id = "fmi_weo_crecimiento"
+concepto = "crecimiento_pib"
+fuente = "S02"
+lector = "weo"
+ruta = "data/raw/series/fmi/s02_manual.csv"
+original = "NGDP_RPCH|Gross domestic product (GDP), Constant prices, Percent change"
+nombre = "Crecimiento anual del PIB real"
+unidad = "%"
+tipo = "tasa"
+prioridad = 3
+
+[[serie]]
+id = "fmi_weo_deuda"
+concepto = "deuda_publica"
+fuente = "S02"
+lector = "weo"
+ruta = "data/raw/series/fmi/s02_manual.csv"
+original = "GGXWDG_NGDP|Gross debt, General government, Percent of GDP"
+nombre = "Deuda bruta de las administraciones públicas"
+unidad = "% del PIB"
+tipo = "tasa"
+prioridad = 3
+
+[[serie]]
+id = "fmi_fpp_deuda"
+concepto = "deuda_publica"
+fuente = "S03"
+lector = "fpp"
+ruta = "data/raw/series/fmi/s03_manual.xlsx"
+original = "d"
+nombre = "Deuda pública bruta"
+unidad = "% del PIB"
+tipo = "tasa"
+prioridad = 2

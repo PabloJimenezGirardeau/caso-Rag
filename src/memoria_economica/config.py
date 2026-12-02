@@ -27,6 +27,19 @@ def series_config() -> list[dict]:
     return _load("series.toml")["serie"]
 
 
+@lru_cache(maxsize=1)
+def page_ranges() -> dict[str, set[int]]:
+    """Páginas que se indexan de cada documento recortado (config/corpus.toml)."""
+    ranges = {}
+    for cut in _load("corpus.toml")["recorte"]:
+        pages = set()
+        for part in cut["paginas"].split(","):
+            start, _, end = part.strip().partition("-")
+            pages.update(range(int(start), int(end or start) + 1))
+        ranges[cut["fuente_id"]] = pages
+    return ranges
+
+
 def database_path() -> Path:
     return ROOT / settings()["rutas"]["base_datos"]
 

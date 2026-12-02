@@ -143,11 +143,12 @@ def render_series(s: SeriesResult) -> list[str]:
     group = ""
     if s.territory_kind == "agregado":
         group = (" (regiones M49 de la ONU)" if s.territory_id.startswith("M49_")
+                 else " (grupo del FMI, con su propia composición)" if s.territory_id.startswith("FMI_")
                  else "" if s.source_id == "S07" else " (agregado de la fuente; composición no detallada en el archivo)")
     years = [p.year for p in s.points]
     lines = [f"{s.indicator} · {s.territory}{group} · {years_label(years)} · {s.unit}{base}"]
     for p in s.points:
-        calculated = f" · calculado: {p.method}" if p.method else ""
+        calculated = f" · {p.method}" if p.method else ""
         lines.append(f"  {p.year}: {number(p.value)}   [{s.source_id}, {p.location}{calculated}]")
     if change := s.change():
         lines.append(f"  Variación entre {years[0]} y {years[-1]}: {number(change[0])} {change[1]} (calculada)")

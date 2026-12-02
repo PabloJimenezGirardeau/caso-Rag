@@ -375,3 +375,40 @@ ruta = "series/eurostat/paro_historico.json"
 fuente_id = "S07"
 url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&lang=EN&unit=PC_ACT&age=Y15-74&sex=T"
 ruta = "series/eurostat/paro.json"
+
+# --- Documentos para los huecos del mapa ---
+
+[[descarga]]
+fuente_id = "D58"
+url = "https://aei.pitt.edu/1007/1/monetary_delors.pdf"
+ruta = "documentos/d58_informe_delors_aei.pdf"
+
+[[descarga]]
+fuente_id = "D59"
+url = "https://ec.europa.eu/economy_finance/publications/pages/publication16345_en.pdf"
+ruta = "documentos/d59_jonung_drea_euro.pdf"
+
+[[descarga]]
+fuente_id = "D60"
+url = "https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/uem/el-camino/"
+ruta = "documentos/d60_bde_camino_uem.html"
+
+[[descarga]]
+fuente_id = "D61"
+url = "https://dialnet.unirioja.es/descarga/articulo/1961518.pdf"
+ruta = "documentos/d61_dialnet_origenes_uem.pdf"
+
+[[descarga]]
+fuente_id = "D62"
+url = "https://warwick.ac.uk/markharrison/public/ww1overview2005.pdf"
+ruta = "documentos/d62_broadberry_harrison_ww1.pdf"
+
+[[descarga]]
+fuente_id = "D63"
+url = "https://pages.ucsd.edu/~egartzke/papers/ww1interdep_10122011b.pdf"
+ruta = "documentos/d63_gartzke_lupu_ww1.pdf"
+
+[[descarga]]
+fuente_id = "D64"
+url = "https://www.nber.org/system/files/working_papers/w23189/w23189.pdf"
+ruta = "documentos/d64_bordo_demise_bretton_woods.pdf"

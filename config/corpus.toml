@@ -1,0 +1,43 @@
+# Páginas que se indexan de los documentos largos. Son páginas del PDF (no la numeración impresa).
+# Lo que queda fuera son capítulos ajenos a los episodios del caso, bibliografías, índices y anexos.
+# El documento no se modifica: el recorte solo decide qué trozos entran en el índice.
+
+[[recorte]]
+fuente_id = "D32"
+paginas = "13-28, 43-58, 165-210"
+motivo = "OMC 2008: resumen, globalización y comercio, consecuencias distributivas y repercusiones en las políticas. Fuera la teoría del comercio, la localización industrial y la bibliografía"
+
+[[recorte]]
+fuente_id = "D34"
+paginas = "15-95, 130-209"
+motivo = "CEPAL 2002: visión global (capítulos 1 a 3) y visión regional de América Latina (capítulos 5 y 6). Fuera la agenda, innovación, migración, medio ambiente, desarrollo social, Caribe y bibliografía"
+
+[[recorte]]
+fuente_id = "D49"
+paginas = "17-42, 60-92, 136-160, 202-215, 231-241"
+motivo = "Banco de España 2017: introducción, entorno macroeconómico y sector financiero de cada etapa y balance de la crisis. Fuera el detalle regulatorio y supervisor, índices y anejos"
+
+[[recorte]]
+fuente_id = "D42"
+paginas = "9-107, 156-159"
+motivo = "BCE 2008: contexto histórico, marco institucional, política monetaria, retos y efectos del euro, y conclusiones. Fuera integración y estabilidad financiera, estadísticas, billetes y anejo"
+
+[[recorte]]
+fuente_id = "D47"
+paginas = "7-86"
+motivo = "ONU 2009: prólogo, introducción, cuestiones macroeconómicas y reforma de la regulación. Fuera la gobernanza institucional y las innovaciones financieras"
+
+[[recorte]]
+fuente_id = "D41"
+paginas = "1-5, 11-22, 68-89"
+motivo = "Maastricht: preámbulo y disposiciones comunes, capítulo de política económica y monetaria, y protocolos del SEBC, el IME, el déficit excesivo, los criterios de convergencia y la tercera fase. Fuera el resto de políticas y el acta final"
+
+[[recorte]]
+fuente_id = "D54"
+paginas = "1-60, 69-75"
+motivo = "Banco de España 2020: capítulo y recuadros sobre la respuesta europea y las políticas de liquidez. Fuera la bibliografía y el recuadro epidemiológico"
+
+[[recorte]]
+fuente_id = "D03"
+paginas = "9-70"
+motivo = "García-Iglesias: introducción, capítulos y conclusiones. Fuera apéndices, bibliografía e índices"

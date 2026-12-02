@@ -1,8 +1,9 @@
 """Registra en data/files.csv los documentos bajados a mano.
 
-Uso: python scripts/register_manual.py FUENTE_ID=archivo [FUENTE_ID=archivo ...]
-El archivo, que debe estar en data/raw/documentos, se renombra a «<fuente>_manual.<ext>»
-y se anotan su huella y su fecha. Comprueba que un PDF lo sea de verdad.
+Uso: python scripts/register_manual.py [--carpeta series/fmi] FUENTE_ID=archivo [FUENTE_ID=archivo ...]
+El archivo, que debe estar en data/raw/<carpeta> (por defecto, documentos), se renombra a
+«<fuente>_manual.<ext>» y se anotan su huella y su fecha. Comprueba que un PDF lo sea de verdad.
+Si el archivo está en otro sitio, se puede dar su ruta completa: se mueve a la carpeta.
 """
 
 import csv
@@ -42,14 +43,21 @@ def manual_links() -> dict[str, str]:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    pairs = [arg.split("=", 1) for arg in sys.argv[1:]]
+    args = sys.argv[1:]
+    folder = FOLDER
+    if "--carpeta" in args:
+        i = args.index("--carpeta")
+        folder = ROOT / "data" / "raw" / args[i + 1]
+        del args[i : i + 2]
+    folder.mkdir(parents=True, exist_ok=True)
+    pairs = [arg.split("=", 1) for arg in args]
     files, inventory, links = read(FILES), read(INVENTORY), manual_links()
     known = {row["fuente_id"] for row in inventory}
     for source, name in pairs:
         if source not in known:
             raise SystemExit(f"{source} no está en el inventario.")
-        path = FOLDER / name
-        target = FOLDER / f"{source.lower()}_manual{path.suffix.lower()}"
+        path = Path(name) if Path(name).is_absolute() else folder / name
+        target = folder / f"{source.lower()}_manual{path.suffix.lower()}"
         content = path.read_bytes()
         if target.suffix == ".pdf" and not content.startswith(b"%PDF-"):
             raise SystemExit(f"{name} no es un PDF.")

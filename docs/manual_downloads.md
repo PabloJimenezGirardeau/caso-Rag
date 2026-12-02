@@ -14,3 +14,14 @@ Documentos que el script no puede bajar, porque la web rechaza programas o por s
 | D40 | Declaración Schuman | `d40_manual.html` | <https://european-union.europa.eu/principles-countries-history/history-eu/1945-59/schuman-declaration-may-1950_es> | registrado |
 | D41 | Tratado de la Unión Europea (Maastricht) | `d41_manual.pdf` | <https://eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=CELEX:11992M/TXT> | registrado |
 | D52 | Greece: Ex Post Evaluation of Exceptional Access under the 2010 Stand-By Arrangement | `d52_manual.pdf` | <https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/scr/2013/_cr13156.pdf> | registrado |
+
+## Series del FMI
+
+Sus condiciones prohíben la descarga masiva automatizada, así que se bajan a mano desde la web del FMI, en Excel o CSV. Se guardan en `data/raw/series/fmi/`.
+
+| Fuente | Datos | Dónde | Qué bajar |
+|---|---|---|---|
+| S03 | Public Finances in Modern History: deuda pública desde 1800 | <https://www.imf.org/external/datamapper/datasets/FPP> | El conjunto completo (botón de descarga) |
+| S04 | Historical Public Debt | <https://www.imf.org/external/datamapper/datasets/DEBT> | El conjunto completo |
+| S02 | World Economic Outlook, última edición | <https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases> | «Entire dataset», por países y por grupos |
+

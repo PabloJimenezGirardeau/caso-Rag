@@ -27,3 +27,7 @@
 | 21 | Propuesta | Un nombre de territorio puede reunir varias fuentes | «Zona euro» busca en el Banco Mundial y en las tres definiciones de Eurostat; «Mundo», en el Banco Mundial y la ONU. Se elige una principal y el resto va como contraste, sin mezclarlas. |
 | 22 | Propuesta | Las regiones de la ONU son territorios propios | Europa, Asia o América Latina de la ONU siguen la clasificación M49, distinta de la del Banco Mundial: no se unen con sus regiones. |
 | 23 | Propuesta | Inflación y comercio de JST se calculan | JST publica el índice de precios y las importaciones, exportaciones y PIB en moneda nacional. Se calculan la variación anual y el peso del comercio, y la respuesta lo indica. |
+| 24 | Propuesta | Del WEO solo se cargan los años reales | Cada serie indica su último año con datos reales y lo posterior son previsiones. En los grupos, que no lo indican, se corta en 2024. |
+| 25 | Propuesta | Los grupos del FMI son territorios propios | «Economías avanzadas» o «Asia emergente» no equivalen a las regiones de la ONU. Solo se suman donde la definición coincide: mundo, zona euro, UE y América Latina. |
+| 26 | Propuesta | La deuda histórica del FMI indica su cobertura | Cada dato dice si es de las administraciones públicas o del gobierno central, porque no son comparables. |
+| 27 | Acordada | Descartar la base Historical Public Debt del FMI | Repite institución y datos de Public Finances in Modern History, que llega a 2024; la web no ofrece su descarga completa. |

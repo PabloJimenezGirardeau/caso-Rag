@@ -93,3 +93,10 @@ def test_fred_annual_rejects_monthly_data(tmp_path: Path):
     path = monthly(tmp_path / "x.csv", {1930: [1.0] * 12})
     with pytest.raises(ValueError):
         list(read_fred_annual(path, "X"))
+
+
+def test_page_ranges_are_read_from_the_corpus_config():
+    from memoria_economica.config import page_ranges
+
+    ranges = page_ranges()
+    assert {1, 5, 11, 22, 68, 89} <= ranges["D41"] and not {6, 10, 23, 67, 90} & ranges["D41"]

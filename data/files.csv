@@ -55,6 +55,13 @@ D54;data/raw/documentos/d54_informe_anual_2020_capitulo_1.pdf;https://www.bde.es
 D55;data/raw/documentos/d55_informe_anual_2022_capitulo_3.pdf;https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/22/Fich/InfAnual_2022_Cap3.pdf;2026-11-30;1913886;88e20066793d57604a85bc83d789380525a2aeb191714ca0e4735ea2ab5c41c7
 D56;data/raw/documentos/d56_rueda_de_prensa_del_bce.pdf;https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/20/is200312.pdf;2026-11-30;62906;4b6a242ea3881e71841b975a41b9c8966671694debe74d034b7df068a2223905
 D57;data/raw/documentos/d57_situacion_y_perspectivas_de_la.pdf;https://www.un.org/development/desa/dpad/wp-content/uploads/sites/45/WESP_2021_Global_Press_Release_S.pdf;2026-11-30;908898;9b7a2de281e3204166ab967ab7ea88623cd57497e86dd6e87c3f5768ba134fe1
+D58;data/raw/documentos/d58_informe_delors_aei.pdf;https://aei.pitt.edu/1007/1/monetary_delors.pdf;2026-12-02;3249664;3b9241afced46df12973f73be48eabc9a17f6cdd318a1e77a054509d54f01807
+D59;data/raw/documentos/d59_jonung_drea_euro.pdf;https://ec.europa.eu/economy_finance/publications/pages/publication16345_en.pdf;2026-12-02;409736;4a919ca4baa2c1a132b4da7872f24b46031a8d2f44eba0d3bd289b6814ec99d0
+D60;data/raw/documentos/d60_bde_camino_uem.html;https://www.bde.es/wbe/es/sobre-banco/actividad-europea/eurosistema-sebc/historia-eurosistema/uem/el-camino/;2026-12-02;378492;353f9ee671f38176448d7ac53470f061629f33c59c3056af746ff52e9b2116a7
+D61;data/raw/documentos/d61_dialnet_origenes_uem.pdf;https://dialnet.unirioja.es/descarga/articulo/1961518.pdf;2026-12-02;1089117;94431e4afb3f090c232f951fd35e406130076a8d994d8cda91579e85c6f481fd
+D62;data/raw/documentos/d62_broadberry_harrison_ww1.pdf;https://warwick.ac.uk/markharrison/public/ww1overview2005.pdf;2026-12-02;141541;ea636229fe5b07955b3fa7919c3eb5dd0b24fdb26a9b6b6986643f1c9b687947
+D63;data/raw/documentos/d63_gartzke_lupu_ww1.pdf;https://pages.ucsd.edu/~egartzke/papers/ww1interdep_10122011b.pdf;2026-12-02;289102;e542a42050e42f89bfd023c26f606d1da5c0928069fa826e0e2e7979ac4c6e1b
+D64;data/raw/documentos/d64_bordo_demise_bretton_woods.pdf;https://www.nber.org/system/files/working_papers/w23189/w23189.pdf;2026-12-02;1001339;34e75287803c21559127b64e9673ee273b412ce57ad6bdc6ab238cfc8f17fa66
 S01;data/raw/series/bm/FP.CPI.TOTL.ZG.csv;https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv;2026-11-30;259701;1afbe8fdd62aa9fa1c9677fb87c5fd35b74d1b9d0e9d48495dce1b3a20af751f
 S01;data/raw/series/bm/FP.CPI.TOTL.ZG.meta.csv;https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv;2026-11-30;454;2d733136836708adb9cbdd979053eeb6d341fb9e097adf5729240e54c1257b93
 S01;data/raw/series/bm/NE.TRD.GNFS.ZS.csv;https://api.worldbank.org/v2/en/indicator/NE.TRD.GNFS.ZS?downloadformat=csv;2026-11-30;246877;fa5b0cd9149c7fa2ce97389d1387c1b2f44ca49e28d4097abf1ab60a1c290db6
@@ -74,6 +81,8 @@ S01;data/raw/series/bm/SL.UEM.TOTL.ZS.meta.csv;https://api.worldbank.org/v2/en/i
 S01;data/raw/series/bm/SP.POP.TOTL.csv;https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv;2026-11-30;196626;6a3173ab4dec5889c67e0f40911323db43e6f1a6cb72d15945f1800e7d137941
 S01;data/raw/series/bm/SP.POP.TOTL.meta.csv;https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv;2026-11-30;901;f68a7b682fb54623c41e4f73185028285d3e53698f4eb7f595b8214d9cd13147
 S01;data/raw/series/bm/paises.csv;https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.CD?downloadformat=csv;2026-11-30;65232;eb2b248a5a2dd23d0238b210475ca8a3753d0ae7b1207828c7db377c592880a1
+S02;data/raw/series/fmi/s02_manual.csv;https://data.imf.org/en/datasets/IMF.RES:WEO;2026-12-02;8502418;f06c2f17a48e8166b30ca75b33c5aa532c6b824e298c2af97966252c8639a351
+S03;data/raw/series/fmi/s03_manual.xlsx;https://www.imf.org/external/datamapper/FPP/Public%20Finances%20in%20Modern%20History%20Dec%202025.xlsx;2026-12-02;2254440;de8ae724dbf4aca064aef3bc49554c4d00221f6eef3762b29412450cb1c65e54
 S05;data/raw/series/onu/crecimiento_pib.xlsx;https://unstats.un.org/unsd/amaapi/api/File/18;2026-12-02;3503553;6306aad28119708a6bbd28d461e29a268ea6d44ce47ca93294facb96e066b150
 S05;data/raw/series/onu/pib_constante_usd.xlsx;https://unstats.un.org/unsd/amaapi/api/File/8;2026-12-02;3582434;352c70577af0dd87306045b9c2bf08fc4ddca29762817fa944779e7f58ce0499
 S05;data/raw/series/onu/pib_corriente_usd.xlsx;https://unstats.un.org/unsd/amaapi/api/File/4;2026-12-02;3487962;fd8a19a7b120b564102786459319d539461a42abffa8d54f52c01fcefedae625

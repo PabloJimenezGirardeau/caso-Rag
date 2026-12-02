@@ -10,11 +10,12 @@ import hashlib
 import sys
 import time
 
-from memoria_economica.config import ROOT, database_path, series_config, settings, vocabulary
+from memoria_economica.config import ROOT, database_path, page_ranges, series_config, settings, vocabulary
 from memoria_economica.database import create
 from memoria_economica.ingestion.chunking import split
 from memoria_economica.ingestion.readers import read_document
 from memoria_economica.retrieval.embeddings import count_tokens, device, embed
+from memoria_economica.text import normalize
 from memoria_economica.series.loaders import GROUP_IDS, READERS, read_world_bank_kinds, un_codes
 
 TERRITORIES = "data/raw/series/bm/paises.csv"
@@ -88,17 +89,35 @@ def load_series(db, serie: dict, kinds: dict[str, str]) -> None:
     print(f"{serie['fuente']} {serie['id']}: {loaded:,} observaciones{note}")
 
 
+def page_number(location: str) -> int | None:
+    return int(location.split()[1]) if location.startswith("página ") else None
+
+
 def load_document(db, record: dict[str, str]) -> None:
     options = settings()["chunks"]
-    count = 0
+    pages = page_ranges().get(record["fuente_id"])
+    seen: set[str] = set()
+    count = repeated = 0
     for block in read_document(ROOT / record["ruta"]):
+        # Los documentos largos solo aportan sus capítulos útiles (config/corpus.toml).
+        if pages is not None and page_number(block.location) not in pages:
+            continue
         for chunk in split(block, options["palabras"], options["solapamiento"]):
+            # Un trozo idéntico a otro del mismo documento no aporta nada y desplazaría a otros.
+            key = normalize(chunk.text)
+            if key in seen:
+                repeated += 1
+                continue
+            seen.add(key)
             db.execute(
                 "INSERT INTO chunks (source_id, path, location, text) VALUES (?, ?, ?, ?)",
                 (record["fuente_id"], record["ruta"], chunk.location, chunk.text),
             )
             count += 1
-    print(f"{record['fuente_id']}: {count:,} trozos")
+    notes = [f"{repeated} repetidos omitidos"] if repeated else []
+    if pages is not None:
+        notes.append(f"recortado a {len(pages)} páginas")
+    print(f"{record['fuente_id']}: {count:,} trozos" + (f" ({', '.join(notes)})" if notes else ""))
 
 
 def load_embeddings(db) -> None:

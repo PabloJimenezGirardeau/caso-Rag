@@ -6,7 +6,7 @@ Combina dos vías: búsqueda en documentos históricos y consultas reproducibles
 
 ## Estado
 
-El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino por consola, con las series del Banco Mundial, FRED, Maddison, ONU, Jordà-Schularick-Taylor y Eurostat. Combina búsqueda semántica y por palabras; todavía no usa LLM.
+El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino por consola, con las series del Banco Mundial, FRED, Maddison, ONU, Jordà-Schularick-Taylor, Eurostat y FMI. Combina búsqueda semántica y por palabras; todavía no usa LLM.
 
 | Fase | Contenido | Estado |
 |---|---|---|
@@ -14,7 +14,7 @@ El proyecto está en desarrollo. Hay un **esqueleto** que recorre todo el camino
 | 1 | Preguntas de evaluación | En revisión |
 | 2 | Esqueleto mínimo de punta a punta | En curso |
 | 3 | Corpus: inventario, descarga y control de calidad | Inventario en revisión |
-| 4 | Series en base de datos | En curso: Banco Mundial, FRED, Maddison, ONU, Jordà-Schularick-Taylor y Eurostat; falta el FMI |
+| 4 | Series en base de datos | Hecha: 34 series de 7 organismos, 188.362 observaciones (MOxLAD, sin cargar) |
 | 5 | Buscador: ajuste y umbral de abstención | Pendiente |
 | 6 | LLM y verificación de citas y cifras | Pendiente |
 | 7 | Interfaz web y registro | Pendiente |

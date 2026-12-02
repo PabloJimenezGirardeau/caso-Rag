@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import tomllib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -100,7 +101,7 @@ def _annual_means(path: Path, original: str) -> dict[int, tuple[float, str]]:
 
 def read_fred_mean(path: Path, original: str) -> Iterator[Observation]:
     for year, (mean, location) in _annual_means(path, original).items():
-        yield Observation("USA", "United States", year, mean, location, "media de los doce meses")
+        yield Observation("USA", "United States", year, mean, location, "calculado: media de los doce meses")
 
 
 def read_fred_inflation(path: Path, original: str) -> Iterator[Observation]:
@@ -109,7 +110,7 @@ def read_fred_inflation(path: Path, original: str) -> Iterator[Observation]:
     for year, (mean, location) in means.items():
         if year - 1 in means:
             change = 100 * (mean / means[year - 1][0] - 1)
-            method = "variación entre las medias anuales del índice"
+            method = "calculado: variación entre las medias anuales del índice"
             yield Observation("USA", "United States", year, change, location, method)
 
 
@@ -180,7 +181,7 @@ def _jst_rows(path: Path, columns: list[str]) -> Iterator[tuple[int, str, str, i
 
 def read_jst(path: Path, original: str) -> Iterator[Observation]:
     """Una variable tal cual. «debtgdp» viene como ratio y se pasa a porcentaje."""
-    factor, method = (100.0, "ratio de la fuente multiplicado por 100") if original == "debtgdp" else (1.0, "")
+    factor, method = (100.0, "calculado: ratio de la fuente multiplicado por 100") if original == "debtgdp" else (1.0, "")
     for number, iso, country, year, (value,) in _jst_rows(path, [original]):
         if value is not None:
             yield Observation(iso, country, year, float(value) * factor, f"hoja Sheet1, fila {number}", method)
@@ -196,7 +197,7 @@ def read_jst_inflation(path: Path, original: str) -> Iterator[Observation]:
         if before and before[0] == year - 1 and before[1] > 0:
             change = 100 * (float(cpi) / before[1] - 1)
             yield Observation(iso, country, year, change, f"hoja Sheet1, filas {number - 1}–{number}",
-                              "variación anual del índice de precios")
+                              "calculado: variación anual del índice de precios")
         previous[iso] = (year, float(cpi))
 
 
@@ -206,7 +207,7 @@ def read_jst_trade(path: Path, original: str) -> Iterator[Observation]:
         if None not in (imports, exports, gdp) and gdp:
             value = 100 * (float(imports) + float(exports)) / float(gdp)
             yield Observation(iso, country, year, value, f"hoja Sheet1, fila {number}",
-                              "(importaciones + exportaciones) / PIB nominal × 100")
+                              "calculado: (importaciones + exportaciones) / PIB nominal × 100")
 
 
 # --- Eurostat ---
@@ -254,6 +255,71 @@ def read_eurostat(path: Path, original: str) -> Iterator[Observation]:
                 yield Observation(territory, name, int(year), float(data["value"][key]), f"geo {geo}, año {year}", method)
 
 
+# --- FMI ---
+
+# Grupos del World Economic Outlook: cada uno con su propia composición.
+IMF_GROUPS = {
+    "G001": "Mundo (FMI)", "G110": "Economías avanzadas (FMI)", "G119": "G7 (FMI)",
+    "G163": "Zona euro (FMI)", "G200": "Economías emergentes y en desarrollo (FMI)",
+    "G205": "América Latina y el Caribe (FMI)", "G400": "Oriente Medio y Asia Central (FMI)",
+    "G505": "Asia emergente y en desarrollo (FMI)", "G603": "África subsahariana (FMI)",
+    "G903": "Europa emergente y en desarrollo (FMI)", "G998": "Unión Europea (FMI)",
+}
+LAST_GROUP_YEAR = 2024  # los grupos no indican su último año real: 2025 puede ser estimación
+
+
+def read_weo(path: Path, original: str) -> Iterator[Observation]:
+    """CSV del World Economic Outlook: una fila por país e indicador, una columna por año.
+
+    Las previsiones no se cargan: solo los años hasta el último dato real de cada serie.
+    """
+    code, name = original.split("|", 1)
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            territory, indicator, _ = row["SERIES_CODE"].split(".")
+            if indicator != code:
+                continue
+            if row["INDICATOR"] != name:
+                raise ValueError(f"{path.name}: {code} es «{row['INDICATOR']}», no «{name}».")
+            if not re.fullmatch(r"[A-Z]{3}", territory) and territory not in IMF_GROUPS:
+                continue
+            # Puede ser «2025» o, con año fiscal, «FY2025/26»: cuenta el primer año.
+            found = re.search(r"\d{4}", row["LATEST_ACTUAL_ANNUAL_DATA"])
+            last = int(found.group()) if found else LAST_GROUP_YEAR
+            label = IMF_GROUPS.get(territory, row["COUNTRY"])
+            for year, value in row.items():
+                if year.isdigit() and FIRST_YEAR <= int(year) <= last and value.strip():
+                    yield Observation(territory if territory not in IMF_GROUPS else f"FMI_{territory}", label,
+                                      int(year), float(value), f"fila {reader.line_num}, columna {year}")
+
+
+def read_fpp(path: Path, original: str) -> Iterator[Observation]:
+    """Public Finances in Modern History: una fila por país y año.
+
+    La columna GG_debt indica la cobertura de la deuda; se interpreta 1 como administraciones
+    públicas y 0 como otra cobertura, normalmente el gobierno central.
+    """
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        rows = workbook["data"].iter_rows(values_only=True)
+        header = next(rows)
+        if original not in header or "GG_debt" not in header:
+            raise ValueError(f"{path.name}: faltan las columnas {original} o GG_debt.")
+        c = {name: i for i, name in enumerate(header)}
+        for number, row in enumerate(rows, 2):
+            year, value = row[c["year"]], row[c[original]]
+            if year is None or value is None or int(year) < FIRST_YEAR:
+                continue
+            coverage = "administraciones públicas" if row[c["GG_debt"]] == 1 else "gobierno central u otra (GG_debt = 0)"
+            yield Observation(row[c["isocode"]], row[c["country"]], int(year), float(value),
+                              f"hoja data, fila {number}", f"cobertura: {coverage}")
+    finally:
+        workbook.close()
+
+
 READERS: dict[str, Callable[[Path, str], Iterator[Observation]]] = {
     "banco_mundial": read_world_bank,
     "maddison": read_maddison,
@@ -265,7 +331,9 @@ READERS: dict[str, Callable[[Path, str], Iterator[Observation]]] = {
     "jst_inflacion": read_jst_inflation,
     "jst_comercio": read_jst_trade,
     "eurostat": read_eurostat,
+    "weo": read_weo,
+    "fpp": read_fpp,
 }
 
 # Territorios agregados que no vienen en la ficha del Banco Mundial
-GROUP_IDS = set(EUROSTAT_GROUPS)
+GROUP_IDS = set(EUROSTAT_GROUPS) | {f"FMI_{code}" for code in IMF_GROUPS}

@@ -79,3 +79,17 @@ ONU (4 archivos), Jordà-Schularick-Taylor y Eurostat (5 archivos). La base tien
 Preguntas numéricas de ajuste (10): nueve devuelven todos los datos pedidos; Q15 sigue sin cifras porque no da años («durante la pandemia»). Q16 se completa con Europa y Asia de la ONU, y Q20 con la deuda de Eurostat. Entre las difíciles, Q39 (España 1930–2010) pasa a parcial con JST y Q40 da España, pero no Etiopía.
 
 El título de cada archivo se comprueba al leerlo: en la primera prueba, dos títulos de la ONU no coincidían con los anotados y la carga se detuvo, como debe.
+
+## Series, tanda 3: FMI (fase 4, 2026-12-02)
+
+World Economic Outlook de octubre de 2026 (paro, inflación, crecimiento y deuda) y Public Finances in Modern History (deuda desde 1800). Se añaden 35.784 observaciones: 188.362 en total.
+
+| Comprobación | Resultado |
+|---|---|
+| Previsiones del WEO | No entra ninguna: el último año cargado es 2025 en el WEO y 2024 en la deuda histórica. Los países con año fiscal propio («FY2025/26») se cortan en el primer año indicado |
+| 6 valores al azar contra la API del FMI | 6 de 6, dentro del redondeo de la API, que da un decimal |
+| WEO frente al Banco Mundial (España, EE. UU., Alemania, Italia) | Diferencia media de 0,01 a 0,5 puntos en paro, inflación y crecimiento |
+| Deuda del WEO frente a Eurostat | Diferencia media de 0,03 a 0,13 puntos |
+| Deuda histórica del FMI frente a JST | Diferencia media de 1,5 a 4,9 puntos y máximas de hasta 20 (Italia, 1936): coberturas distintas, se muestran ambas |
+
+El mapa de cifras apenas cambia (178 huecos de 384) porque los grupos del FMI tienen su propia composición y no se unen con Europa o Asia de la ONU. Aportan grupos nuevos, como economías avanzadas o emergentes, y contraste por países.
