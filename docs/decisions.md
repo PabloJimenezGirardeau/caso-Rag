@@ -23,3 +23,4 @@
 | 17 | Propuesta | Los ceros imposibles se excluyen y se registran | El Banco Mundial publica un 0 en el comercio de Venezuela de 1991 a 2011: es un dato ausente. Se guarda en la tabla `exclusions` y se explica en la respuesta. |
 | 18 | Propuesta | Los valores calculados se marcan | La media anual y la inflación de FRED se calculan con los doce meses. Un año incompleto no se calcula. La respuesta indica el método. |
 | 19 | Propuesta | Una serie principal y las demás como contraste | La principal es la que tiene menos huecos y, a igualdad, la de mayor prioridad en `config/series.toml`. Nunca se mezclan variantes. |
+| 20 | Propuesta | Indexar en la GPU de la universidad y responder en el portátil | La GPU es unas 37 veces más rápida y da los mismos vectores que la CPU (diferencia máxima de 2·10⁻⁷). |

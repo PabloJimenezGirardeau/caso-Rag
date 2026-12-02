@@ -46,3 +46,18 @@ Banco Mundial (nueve indicadores), FRED (seis series) y Maddison: 128.071 observ
 Preguntas numéricas de ajuste (10): siete completas (Q14, Q17, Q18, Q19, Q21, Q22, Q23), una parcial (Q16, faltan Europa y Asia) y dos sin cifras (Q15, el periodo no es explícito; Q20, falta la deuda del FMI). «Completa» significa que devuelve todos los datos pedidos, no que se haya evaluado la respuesta.
 
 Limitaciones: la composición de la zona euro no consta en el archivo del Banco Mundial; los periodos implícitos («durante la pandemia») no se interpretan todavía.
+
+## GPU de la universidad (2026-12-03)
+
+PC con Linux y GPU AMD (12,9 GB) a través de ROCm: PyTorch 2.9.1 para ROCm 6.4, Python 3.14.4 y las variables `HSA_OVERRIDE_GFX_VERSION=10.3.0` y `HSA_ENABLE_SDMA=0`. Corpus completo: 18.005 trozos. Datos pegados de la salida de `scripts/benchmark_embeddings.py`.
+
+| Equipo | Lote | Tiempo | Trozos por segundo |
+|---|---|---|---|
+| Portátil, CPU (312 trozos) | 32–256 | 15–17 s | 20 |
+| Universidad, GPU | 32 | 24,7 s | 730 |
+| Universidad, GPU | 128 | 23,8 s | 755 |
+| Universidad, GPU | 256 | 23,4 s | 768 |
+
+- La GPU es unas 37 veces más rápida. El tamaño del lote apenas influye.
+- **La GPU da los mismos vectores que la CPU**: en 300 trozos, coseno mínimo 1,0 y diferencia máxima de 2·10⁻⁷. Una base construida allí sirve en el portátil.
+- Con este modelo, indexar una configuración cuesta unos 25 s en la GPU: las 90 de Optuna, unos 40 minutos, frente a unas 11 horas en el portátil. Los modelos mayores serán más lentos; está por medir.
