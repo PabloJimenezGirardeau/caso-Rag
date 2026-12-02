@@ -10,7 +10,7 @@ from memoria_economica.retrieval import embeddings
 from memoria_economica.retrieval.bm25 import BM25
 from memoria_economica.retrieval.hybrid import fuse
 from memoria_economica.router import Query, classify
-from memoria_economica.series.query import SeriesResult, query
+from memoria_economica.series.query import SeriesResult, query, rank
 
 
 @dataclass(frozen=True)
@@ -72,9 +72,10 @@ class Engine:
             return
         for indicator in q.indicators:
             for territory in q.territories:
-                name = vocabulary()["territorios"][territory]["nombre"]
-                label = f"{indicator['clave']} ({name})"
-                results = query(self.db, indicator["clave"], territory, q.years)
+                entry = vocabulary()["territorios"][territory]
+                label = f"{indicator['clave']} ({entry['nombre']})"
+                # Un mismo nombre puede corresponder a territorios de varias fuentes.
+                results = rank([r for t in entry.get("ids", [territory]) for r in query(self.db, indicator["clave"], t, q.years)])
                 if not results:
                     answer.unknown.append(f"{label}: no hay serie en las fuentes")
                     continue
@@ -83,7 +84,7 @@ class Engine:
                     answer.series.append(main)
                     answer.contrast += [other for other in others if other.points]
                 if main.missing:
-                    excluded = self._excluded(main.indicator_id, territory) & set(main.missing)
+                    excluded = self._excluded(main.indicator_id, main.territory_id) & set(main.missing)
                     absent = [year for year in main.missing if year not in excluded]
                     start, end = main.coverage
                     if absent:
@@ -139,7 +140,10 @@ def years_label(years: list[int]) -> str:
 
 def render_series(s: SeriesResult) -> list[str]:
     base = f" · año base {s.base_year}" if s.base_year else ""
-    group = " (agregado de la fuente; composición no detallada en el archivo)" if s.territory_kind == "agregado" else ""
+    group = ""
+    if s.territory_kind == "agregado":
+        group = (" (regiones M49 de la ONU)" if s.territory_id.startswith("M49_")
+                 else "" if s.source_id == "S07" else " (agregado de la fuente; composición no detallada en el archivo)")
     years = [p.year for p in s.points]
     lines = [f"{s.indicator} · {s.territory}{group} · {years_label(years)} · {s.unit}{base}"]
     for p in s.points:

@@ -24,3 +24,6 @@
 | 18 | Propuesta | Los valores calculados se marcan | La media anual y la inflación de FRED se calculan con los doce meses. Un año incompleto no se calcula. La respuesta indica el método. |
 | 19 | Propuesta | Una serie principal y las demás como contraste | La principal es la que tiene menos huecos y, a igualdad, la de mayor prioridad en `config/series.toml`. Nunca se mezclan variantes. |
 | 20 | Propuesta | Indexar en la GPU de la universidad y responder en el portátil | La GPU es unas 37 veces más rápida y da los mismos vectores que la CPU (diferencia máxima de 2·10⁻⁷). |
+| 21 | Propuesta | Un nombre de territorio puede reunir varias fuentes | «Zona euro» busca en el Banco Mundial y en las tres definiciones de Eurostat; «Mundo», en el Banco Mundial y la ONU. Se elige una principal y el resto va como contraste, sin mezclarlas. |
+| 22 | Propuesta | Las regiones de la ONU son territorios propios | Europa, Asia o América Latina de la ONU siguen la clasificación M49, distinta de la del Banco Mundial: no se unen con sus regiones. |
+| 23 | Propuesta | Inflación y comercio de JST se calculan | JST publica el índice de precios y las importaciones, exportaciones y PIB en moneda nacional. Se calculan la variación anual y el peso del comercio, y la respuesta lo indica. |

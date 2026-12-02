@@ -323,3 +323,55 @@ ruta = "documentos/d56_rueda_de_prensa_del_bce.pdf"
 fuente_id = "D57"
 url = "https://www.un.org/development/desa/dpad/wp-content/uploads/sites/45/WESP_2021_Global_Press_Release_S.pdf"
 ruta = "documentos/d57_situacion_y_perspectivas_de_la.pdf"
+
+# --- Tanda 2 de series ---
+
+[[descarga]]
+fuente_id = "S05"
+url = "https://unstats.un.org/unsd/amaapi/api/File/4"
+ruta = "series/onu/pib_corriente_usd.xlsx"
+
+[[descarga]]
+fuente_id = "S05"
+url = "https://unstats.un.org/unsd/amaapi/api/File/8"
+ruta = "series/onu/pib_constante_usd.xlsx"
+
+[[descarga]]
+fuente_id = "S05"
+url = "https://unstats.un.org/unsd/amaapi/api/File/14"
+ruta = "series/onu/pib_por_habitante_constante_usd.xlsx"
+
+[[descarga]]
+fuente_id = "S05"
+url = "https://unstats.un.org/unsd/amaapi/api/File/18"
+ruta = "series/onu/crecimiento_pib.xlsx"
+
+[[descarga]]
+fuente_id = "S09"
+url = "https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx?t=1763503850"
+ruta = "series/jst/JSTdatasetR6.xlsx"
+
+[[descarga]]
+fuente_id = "S07"
+url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD"
+ruta = "series/eurostat/deuda_publica.json"
+
+[[descarga]]
+fuente_id = "S07"
+url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind?format=JSON&lang=EN&unit=RCH_A_AVG&coicop=CP00"
+ruta = "series/eurostat/ipca.json"
+
+[[descarga]]
+fuente_id = "S07"
+url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?format=JSON&lang=EN&unit=CLV15_EUR_HAB&na_item=B1GQ"
+ruta = "series/eurostat/pib_por_habitante.json"
+
+[[descarga]]
+fuente_id = "S07"
+url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a_h?format=JSON&lang=EN&unit=PC_ACT&age=Y15-74&sex=T"
+ruta = "series/eurostat/paro_historico.json"
+
+[[descarga]]
+fuente_id = "S07"
+url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&lang=EN&unit=PC_ACT&age=Y15-74&sex=T"
+ruta = "series/eurostat/paro.json"

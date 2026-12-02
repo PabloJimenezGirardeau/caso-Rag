@@ -37,7 +37,8 @@ terminos = ["comercio exterior"]
 clave = "poblacion"
 terminos = ["poblacion"]
 
-# EUROPA, ASIA y AFRICA no tienen series todavía: se reconocen para poder declararlo.
+# "ids" son los territorios de la base de datos que responden a ese nombre, uno por fuente.
+# Sin "ids", el propio código. Europa, Asia y África son las regiones M49 de la ONU.
 [territorios]
 ESP = { nombre = "España", terminos = ["espana"] }
 USA = { nombre = "Estados Unidos", terminos = ["estados unidos", "ee. uu.", "ee uu", "eeuu"] }
@@ -86,10 +87,11 @@ URY = { nombre = "Uruguay", terminos = ["uruguay"] }
 VEN = { nombre = "Venezuela", terminos = ["venezuela"] }
 BOL = { nombre = "Bolivia", terminos = ["bolivia"] }
 SUN = { nombre = "Unión Soviética", terminos = ["union sovietica", "urss"] }
-EMU = { nombre = "Zona euro", terminos = ["zona euro", "area del euro", "eurozona"] }
-EUU = { nombre = "Unión Europea", terminos = ["union europea"] }
-LCN = { nombre = "América Latina y el Caribe", terminos = ["america latina", "latinoamerica"] }
-WLD = { nombre = "Mundo", terminos = ["mundo", "mundial", "a nivel global"] }
-EUROPA = { nombre = "Europa", terminos = ["europa"] }
-ASIA = { nombre = "Asia", terminos = ["asia"] }
-AFRICA = { nombre = "África", terminos = ["africa"] }
+EMU = { nombre = "Zona euro", terminos = ["zona euro", "area del euro", "eurozona"] , ids = ["EMU", "EA20", "EA21", "EA"] }
+EUU = { nombre = "Unión Europea", terminos = ["union europea"] , ids = ["EUU", "EU27_2020"] }
+LCN = { nombre = "América Latina y el Caribe", terminos = ["america latina", "latinoamerica"] , ids = ["LCN", "M49_419"] }
+WLD = { nombre = "Mundo", terminos = ["mundo", "mundial", "a nivel global"] , ids = ["WLD", "M49_001"] }
+EUROPA = { nombre = "Europa", terminos = ["europa"] , ids = ["M49_150"] }
+ASIA = { nombre = "Asia", terminos = ["asia"] , ids = ["M49_142"] }
+AFRICA = { nombre = "África", terminos = ["africa"] , ids = ["M49_002"] }
+OCEANIA = { nombre = "Oceanía", terminos = ["oceania"], ids = ["M49_009"] }

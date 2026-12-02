@@ -214,3 +214,170 @@ anio_base = 2011
 tipo = "nivel"
 prioridad = 2
 cero = "imposible"
+
+# --- ONU, Jordà-Schularick-Taylor y Eurostat (tanda 2) ---
+
+[[serie]]
+id = "onu_pib_nominal"
+concepto = "pib_nominal"
+fuente = "S05"
+lector = "onu"
+ruta = "data/raw/series/onu/pib_corriente_usd.xlsx"
+original = "GDP/breakdown at current prices in US Dollars"
+nombre = "PIB nominal"
+unidad = "dólares corrientes"
+tipo = "nivel"
+prioridad = 2
+cero = "imposible"
+
+[[serie]]
+id = "onu_pib_real"
+concepto = "pib_real"
+fuente = "S05"
+lector = "onu"
+ruta = "data/raw/series/onu/pib_constante_usd.xlsx"
+original = "GDP/breakdown at constant 2020 prices in US Dollars"
+nombre = "PIB real"
+unidad = "dólares constantes"
+anio_base = 2020
+tipo = "nivel"
+prioridad = 2
+cero = "imposible"
+
+[[serie]]
+id = "onu_pib_por_habitante"
+concepto = "pib_por_habitante"
+fuente = "S05"
+lector = "onu"
+ruta = "data/raw/series/onu/pib_por_habitante_constante_usd.xlsx"
+original = "Per Capita GDP at constant 2020 prices in US Dollars"
+nombre = "PIB real por habitante"
+unidad = "dólares constantes por habitante"
+anio_base = 2020
+tipo = "nivel"
+prioridad = 3
+cero = "imposible"
+
+[[serie]]
+id = "onu_crecimiento"
+concepto = "crecimiento_pib"
+fuente = "S05"
+lector = "onu"
+ruta = "data/raw/series/onu/crecimiento_pib.xlsx"
+original = "Growth Rate of GDP/breakdown at constant 2020 prices"
+nombre = "Crecimiento anual del PIB real"
+unidad = "%"
+tipo = "tasa"
+prioridad = 2
+
+[[serie]]
+id = "jst_inflacion"
+concepto = "inflacion"
+fuente = "S09"
+lector = "jst_inflacion"
+ruta = "data/raw/series/jst/JSTdatasetR6.xlsx"
+original = "cpi"
+nombre = "Inflación anual (índice de precios de consumo)"
+unidad = "%"
+tipo = "tasa"
+prioridad = 4
+
+[[serie]]
+id = "jst_desempleo"
+concepto = "desempleo"
+fuente = "S09"
+lector = "jst"
+ruta = "data/raw/series/jst/JSTdatasetR6.xlsx"
+original = "unemp"
+nombre = "Tasa de desempleo"
+unidad = "%"
+tipo = "tasa"
+prioridad = 6
+
+[[serie]]
+id = "jst_deuda"
+concepto = "deuda_publica"
+fuente = "S09"
+lector = "jst"
+ruta = "data/raw/series/jst/JSTdatasetR6.xlsx"
+original = "debtgdp"
+nombre = "Deuda pública"
+unidad = "% del PIB"
+tipo = "tasa"
+prioridad = 3
+
+[[serie]]
+id = "jst_comercio"
+concepto = "comercio_exterior"
+fuente = "S09"
+lector = "jst_comercio"
+ruta = "data/raw/series/jst/JSTdatasetR6.xlsx"
+original = "gdp"
+nombre = "Comercio exterior (exportaciones más importaciones)"
+unidad = "% del PIB"
+tipo = "tasa"
+prioridad = 2
+cero = "imposible"
+
+[[serie]]
+id = "eurostat_deuda"
+concepto = "deuda_publica"
+fuente = "S07"
+lector = "eurostat"
+ruta = "data/raw/series/eurostat/deuda_publica.json"
+original = "Government deficit/surplus, debt and associated data"
+nombre = "Deuda bruta consolidada de las administraciones públicas (PDE)"
+unidad = "% del PIB"
+tipo = "tasa"
+prioridad = 1
+
+[[serie]]
+id = "eurostat_ipca"
+concepto = "inflacion"
+fuente = "S07"
+lector = "eurostat"
+ruta = "data/raw/series/eurostat/ipca.json"
+original = "HICP - annual data"
+nombre = "Inflación media anual (IPCA)"
+unidad = "%"
+tipo = "tasa"
+prioridad = 3
+
+[[serie]]
+id = "eurostat_pib_por_habitante"
+concepto = "pib_por_habitante"
+fuente = "S07"
+lector = "eurostat"
+ruta = "data/raw/series/eurostat/pib_por_habitante.json"
+original = "Gross domestic product (GDP) and main components per capita"
+nombre = "PIB real por habitante (volúmenes encadenados)"
+unidad = "euros por habitante"
+anio_base = 2015
+tipo = "nivel"
+prioridad = 2
+cero = "imposible"
+
+[[serie]]
+id = "eurostat_desempleo"
+concepto = "desempleo"
+fuente = "S07"
+lector = "eurostat"
+ruta = "data/raw/series/eurostat/paro.json"
+original = "Unemployment by sex and age - annual data"
+nombre = "Tasa de desempleo (15-74 años, serie actual)"
+unidad = "% de la población activa"
+tipo = "tasa"
+prioridad = 3
+
+[[serie]]
+id = "eurostat_desempleo_historico"
+concepto = "desempleo"
+fuente = "S07"
+lector = "eurostat"
+ruta = "data/raw/series/eurostat/paro_historico.json"
+original = "Unemployment by sex and age - annual data (1992"
+nombre = "Tasa de desempleo (15-74 años, serie histórica)"
+unidad = "% de la población activa"
+tipo = "tasa"
+prioridad = 4
+

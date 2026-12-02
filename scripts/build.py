@@ -15,7 +15,7 @@ from memoria_economica.database import create
 from memoria_economica.ingestion.chunking import split
 from memoria_economica.ingestion.readers import read_document
 from memoria_economica.retrieval.embeddings import count_tokens, device, embed
-from memoria_economica.series.loaders import READERS, read_world_bank_kinds
+from memoria_economica.series.loaders import GROUP_IDS, READERS, read_world_bank_kinds, un_codes
 
 TERRITORIES = "data/raw/series/bm/paises.csv"
 
@@ -123,6 +123,8 @@ def main() -> None:
     with db:
         records = load_files(db, "--permitir-faltantes" in sys.argv)
         kinds = read_world_bank_kinds(ROOT / TERRITORIES)
+        kinds |= {code: "agregado" for code in GROUP_IDS}
+        kinds |= {c["id"]: "agregado" if c["agregado"] else "pais" for c in un_codes().values()}
         present = {record["ruta"] for record in records}
         for serie in series_config():
             if serie["ruta"] in present:

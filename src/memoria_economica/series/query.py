@@ -20,7 +20,9 @@ class SeriesResult:
     kind: str
     base_year: int | None
     territory: str
+    territory_id: str
     territory_kind: str
+    priority: int
     source_id: str
     source: str
     institution: str
@@ -49,7 +51,7 @@ def query(db: sqlite3.Connection, concept: str, territory_id: str, years: list[i
     """
     rows = db.execute(
         """SELECT i.indicator_id, i.name, i.unit, i.kind, i.base_year, i.priority,
-                  t.name AS territory, t.kind AS territory_kind, s.source_id, s.title, s.institution,
+                  t.name AS territory, t.territory_id, t.kind AS territory_kind, s.source_id, s.title, s.institution,
                   o.path, o.year, o.value, o.location, o.method
            FROM observations o JOIN indicators i USING (indicator_id)
            JOIN territories t USING (territory_id) JOIN sources s USING (source_id)
@@ -61,7 +63,7 @@ def query(db: sqlite3.Connection, concept: str, territory_id: str, years: list[i
         if row["indicator_id"] not in results:
             results[row["indicator_id"]] = SeriesResult(
                 row["indicator_id"], row["name"], row["unit"], row["kind"], row["base_year"],
-                row["territory"], row["territory_kind"], row["source_id"], row["title"],
+                row["territory"], row["territory_id"], row["territory_kind"], row["priority"], row["source_id"], row["title"],
                 row["institution"], row["path"], coverage=(row["year"], row["year"]),
             )
         result = results[row["indicator_id"]]
@@ -71,5 +73,9 @@ def query(db: sqlite3.Connection, concept: str, territory_id: str, years: list[i
     for result in results.values():
         found = {point.year for point in result.points}
         result.missing = [year for year in years if year not in found]
-    # La ordenación es estable: a igualdad de huecos se conserva la prioridad.
-    return sorted(results.values(), key=lambda r: len(r.missing))
+    return rank(list(results.values()))
+
+
+def rank(results: list[SeriesResult]) -> list[SeriesResult]:
+    """La serie con menos años sin dato es la principal; a igualdad, la de mayor prioridad."""
+    return sorted(results, key=lambda r: (len(r.missing), r.priority))

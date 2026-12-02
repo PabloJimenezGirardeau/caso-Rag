@@ -61,3 +61,21 @@ PC con Linux y GPU AMD (12,9 GB) a través de ROCm: PyTorch 2.9.1 para ROCm 6.4,
 - La GPU es unas 37 veces más rápida. El tamaño del lote apenas influye.
 - **La GPU da los mismos vectores que la CPU**: en 300 trozos, coseno mínimo 1,0 y diferencia máxima de 2·10⁻⁷. Una base construida allí sirve en el portátil.
 - Con este modelo, indexar una configuración cuesta unos 25 s en la GPU: las 90 de Optuna, unos 40 minutos, frente a unas 11 horas en el portátil. Los modelos mayores serán más lentos; está por medir.
+
+## Series, tanda 2 (fase 4, 2026-12-02)
+
+ONU (4 archivos), Jordà-Schularick-Taylor y Eurostat (5 archivos). La base tiene ahora 152.578 observaciones y 21 excluidas.
+
+| Comprobación | Resultado |
+|---|---|
+| 10 valores de la ONU al azar (semilla 20261202) contra su API | 10 de 10. La API solo sirve 2020–2024: los años anteriores no se pueden contrastar así |
+| 10 valores de Eurostat al azar contra su API | 10 de 10 |
+| Crecimiento de la ONU frente al Banco Mundial, 54 años | Diferencia media de 0,00 a 0,15 puntos según el país |
+| Paro de España, JST frente al Banco Mundial, 52 años | Diferencia media de 0,07 puntos; máxima, 1,5 en 1972 |
+| Inflación de EE. UU., JST frente a FRED, 107 años | Diferencia media de 0,19 puntos; máxima, 2,35 en 1980 |
+| Deuda de España, JST frente a Eurostat, 26 años | Diferencia media de 1 punto: definiciones distintas, se muestran ambas |
+| Paro de EE. UU. 1930–1941, JST frente a NBER | Diferencia media de 1,9 puntos: dos reconstrucciones históricas distintas |
+
+Preguntas numéricas de ajuste (10): nueve devuelven todos los datos pedidos; Q15 sigue sin cifras porque no da años («durante la pandemia»). Q16 se completa con Europa y Asia de la ONU, y Q20 con la deuda de Eurostat. Entre las difíciles, Q39 (España 1930–2010) pasa a parcial con JST y Q40 da España, pero no Etiopía.
+
+El título de cada archivo se comprueba al leerlo: en la primera prueba, dos títulos de la ONU no coincidían con los anotados y la carga se detuvo, como debe.

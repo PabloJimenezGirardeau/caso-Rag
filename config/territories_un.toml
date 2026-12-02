@@ -1,0 +1,328 @@
+# Códigos M49 de la ONU que se cargan. "nombre_onu" se comprueba al leer: si no coincide, la carga se detiene.
+# Los países usan su código ISO de tres letras; las regiones, uno propio, porque su composición no es la del Banco Mundial.
+
+[[onu]]
+codigo = 1
+id = "M49_001"
+nombre = "Mundo (ONU)"
+nombre_onu = "World"
+agregado = true
+
+[[onu]]
+codigo = 2
+id = "M49_002"
+nombre = "África (ONU)"
+nombre_onu = "Africa"
+agregado = true
+
+[[onu]]
+codigo = 9
+id = "M49_009"
+nombre = "Oceanía (ONU)"
+nombre_onu = "Oceania"
+agregado = true
+
+[[onu]]
+codigo = 19
+id = "M49_019"
+nombre = "América (ONU)"
+nombre_onu = "Americas"
+agregado = true
+
+[[onu]]
+codigo = 142
+id = "M49_142"
+nombre = "Asia (ONU)"
+nombre_onu = "Asia"
+agregado = true
+
+[[onu]]
+codigo = 150
+id = "M49_150"
+nombre = "Europa (ONU)"
+nombre_onu = "Europe"
+agregado = true
+
+[[onu]]
+codigo = 419
+id = "M49_419"
+nombre = "América Latina y el Caribe (ONU)"
+nombre_onu = "Latin America and the Caribbean"
+agregado = true
+
+[[onu]]
+codigo = 724
+id = "ESP"
+nombre_onu = "Spain"
+agregado = false
+
+[[onu]]
+codigo = 840
+id = "USA"
+nombre_onu = "United States"
+agregado = false
+
+[[onu]]
+codigo = 276
+id = "DEU"
+nombre_onu = "Germany"
+agregado = false
+
+[[onu]]
+codigo = 250
+id = "FRA"
+nombre_onu = "France"
+agregado = false
+
+[[onu]]
+codigo = 380
+id = "ITA"
+nombre_onu = "Italy"
+agregado = false
+
+[[onu]]
+codigo = 826
+id = "GBR"
+nombre_onu = "United Kingdom"
+agregado = false
+
+[[onu]]
+codigo = 300
+id = "GRC"
+nombre_onu = "Greece"
+agregado = false
+
+[[onu]]
+codigo = 620
+id = "PRT"
+nombre_onu = "Portugal"
+agregado = false
+
+[[onu]]
+codigo = 372
+id = "IRL"
+nombre_onu = "Ireland"
+agregado = false
+
+[[onu]]
+codigo = 528
+id = "NLD"
+nombre_onu = "Netherlands"
+agregado = false
+
+[[onu]]
+codigo = 56
+id = "BEL"
+nombre_onu = "Belgium"
+agregado = false
+
+[[onu]]
+codigo = 40
+id = "AUT"
+nombre_onu = "Austria"
+agregado = false
+
+[[onu]]
+codigo = 756
+id = "CHE"
+nombre_onu = "Switzerland"
+agregado = false
+
+[[onu]]
+codigo = 752
+id = "SWE"
+nombre_onu = "Sweden"
+agregado = false
+
+[[onu]]
+codigo = 578
+id = "NOR"
+nombre_onu = "Norway"
+agregado = false
+
+[[onu]]
+codigo = 208
+id = "DNK"
+nombre_onu = "Denmark"
+agregado = false
+
+[[onu]]
+codigo = 246
+id = "FIN"
+nombre_onu = "Finland"
+agregado = false
+
+[[onu]]
+codigo = 616
+id = "POL"
+nombre_onu = "Poland"
+agregado = false
+
+[[onu]]
+codigo = 348
+id = "HUN"
+nombre_onu = "Hungary"
+agregado = false
+
+[[onu]]
+codigo = 792
+id = "TUR"
+nombre_onu = "Türkiye"
+agregado = false
+
+[[onu]]
+codigo = 643
+id = "RUS"
+nombre_onu = "Russian Federation"
+agregado = false
+
+[[onu]]
+codigo = 392
+id = "JPN"
+nombre_onu = "Japan"
+agregado = false
+
+[[onu]]
+codigo = 156
+id = "CHN"
+nombre_onu = "China"
+agregado = false
+
+[[onu]]
+codigo = 356
+id = "IND"
+nombre_onu = "India"
+agregado = false
+
+[[onu]]
+codigo = 410
+id = "KOR"
+nombre_onu = "Republic of Korea"
+agregado = false
+
+[[onu]]
+codigo = 360
+id = "IDN"
+nombre_onu = "Indonesia"
+agregado = false
+
+[[onu]]
+codigo = 764
+id = "THA"
+nombre_onu = "Thailand"
+agregado = false
+
+[[onu]]
+codigo = 682
+id = "SAU"
+nombre_onu = "Saudi Arabia"
+agregado = false
+
+[[onu]]
+codigo = 364
+id = "IRN"
+nombre_onu = "Iran (Islamic Republic of)"
+agregado = false
+
+[[onu]]
+codigo = 376
+id = "ISR"
+nombre_onu = "Israel"
+agregado = false
+
+[[onu]]
+codigo = 818
+id = "EGY"
+nombre_onu = "Egypt"
+agregado = false
+
+[[onu]]
+codigo = 710
+id = "ZAF"
+nombre_onu = "South Africa"
+agregado = false
+
+[[onu]]
+codigo = 566
+id = "NGA"
+nombre_onu = "Nigeria"
+agregado = false
+
+[[onu]]
+codigo = 231
+id = "ETH"
+nombre_onu = "Ethiopia"
+agregado = false
+
+[[onu]]
+codigo = 504
+id = "MAR"
+nombre_onu = "Morocco"
+agregado = false
+
+[[onu]]
+codigo = 124
+id = "CAN"
+nombre_onu = "Canada"
+agregado = false
+
+[[onu]]
+codigo = 36
+id = "AUS"
+nombre_onu = "Australia"
+agregado = false
+
+[[onu]]
+codigo = 32
+id = "ARG"
+nombre_onu = "Argentina"
+agregado = false
+
+[[onu]]
+codigo = 76
+id = "BRA"
+nombre_onu = "Brazil"
+agregado = false
+
+[[onu]]
+codigo = 484
+id = "MEX"
+nombre_onu = "Mexico"
+agregado = false
+
+[[onu]]
+codigo = 152
+id = "CHL"
+nombre_onu = "Chile"
+agregado = false
+
+[[onu]]
+codigo = 170
+id = "COL"
+nombre_onu = "Colombia"
+agregado = false
+
+[[onu]]
+codigo = 604
+id = "PER"
+nombre_onu = "Peru"
+agregado = false
+
+[[onu]]
+codigo = 858
+id = "URY"
+nombre_onu = "Uruguay"
+agregado = false
+
+[[onu]]
+codigo = 862
+id = "VEN"
+nombre_onu = "Venezuela (Bolivarian Republic of)"
+agregado = false
+
+[[onu]]
+codigo = 68
+id = "BOL"
+nombre_onu = "Bolivia (Plurinational State of)"
+agregado = false
+
