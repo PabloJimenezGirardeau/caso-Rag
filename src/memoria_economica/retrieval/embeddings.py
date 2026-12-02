@@ -14,6 +14,8 @@ from memoria_economica.config import model_path, settings
 # Al responder no se accede a internet: el modelo solo se lee del disco.
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+# Sin barras de progreso: la carga del modelo es un paso interno.
+os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
 
 
 def device() -> str:
@@ -26,7 +28,9 @@ def device() -> str:
 @lru_cache(maxsize=1)
 def load_model():
     from transformers import AutoModel, AutoTokenizer
+    from transformers.utils import logging as transformers_logging
 
+    transformers_logging.disable_progress_bar()
     path = model_path()
     if not (path / "model.safetensors").exists():
         raise FileNotFoundError("Falta el modelo. Ejecuta antes scripts/download_model.py.")

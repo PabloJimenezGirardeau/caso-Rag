@@ -1,5 +1,6 @@
 """Lectura de documentos conservando la ubicación de cada bloque."""
 
+import logging
 import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -21,6 +22,9 @@ def clean(text: str) -> str:
 def read_pdf(path: Path) -> list[Block]:
     from pypdf import PdfReader
 
+    # pypdf avisa en cada página de algunas tipografías; el texto se extrae igual
+    # (lo mide scripts/check_corpus.py). Solo se muestran los errores.
+    logging.getLogger("pypdf").setLevel(logging.ERROR)
     blocks = []
     for number, page in enumerate(PdfReader(path).pages, 1):
         text = clean(page.extract_text() or "")
