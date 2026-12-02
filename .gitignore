@@ -238,3 +238,6 @@ __marimo__/
 .chroma*/
 *.faiss
 *.gguf
+
+# Caché de instalación de Poetry dentro del proyecto
+/.poetry-cache/

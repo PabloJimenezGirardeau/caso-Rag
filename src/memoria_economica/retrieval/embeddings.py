@@ -16,6 +16,13 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
 
 
+def device() -> str:
+    """La GPU si hay una disponible; si no, la CPU. El resultado es el mismo salvo diferencias mínimas de redondeo."""
+    import torch
+
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 @lru_cache(maxsize=1)
 def load_model():
     from transformers import AutoModel, AutoTokenizer
@@ -23,7 +30,7 @@ def load_model():
     path = model_path()
     if not (path / "model.safetensors").exists():
         raise FileNotFoundError("Falta el modelo. Ejecuta antes scripts/download_model.py.")
-    return AutoTokenizer.from_pretrained(path), AutoModel.from_pretrained(path).eval()
+    return AutoTokenizer.from_pretrained(path), AutoModel.from_pretrained(path).eval().to(device())
 
 
 def count_tokens(text: str) -> int:
@@ -44,12 +51,12 @@ def embed(texts: list[str], batch: int = 32) -> np.ndarray:
             truncation=True,
             max_length=settings()["embeddings"]["max_tokens"],
             return_tensors="pt",
-        )
+        ).to(device())
         with torch.no_grad():
             hidden = model(**inputs).last_hidden_state
         mask = inputs["attention_mask"].unsqueeze(-1).to(hidden.dtype)
         mean = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
-        parts.append(torch.nn.functional.normalize(mean, dim=1).numpy())
+        parts.append(torch.nn.functional.normalize(mean, dim=1).cpu().numpy())
     return np.vstack(parts).astype(np.float32)
 
 

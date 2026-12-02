@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from memoria_economica.ingestion.chunking import split
-from memoria_economica.ingestion.readers import Block, clean, read_document, read_transcript
+from memoria_economica.ingestion.readers import Block, clean, read_document, read_html
 from memoria_economica.series.loaders import read_fred_annual, read_fred_inflation, read_fred_mean, read_world_bank
 
 
@@ -24,10 +24,22 @@ def test_split_rejects_overlap_not_smaller_than_size():
         split(Block("página 1", "a b c"), words=3, overlap=3)
 
 
+LONG = "uno dos tres cuatro cinco seis siete ocho"
+
+
 def test_transcript_reads_only_the_speech(tmp_path: Path):
     path = tmp_path / "speech.html"
-    path.write_text('<p>menú</p><div class="transcript-inner"><p>Uno &amp; dos</p><p>Tres</p></div><p>pie</p>', "utf-8")
-    assert [(b.location, b.text) for b in read_transcript(path)] == [("párrafo 1", "Uno & dos"), ("párrafo 2", "Tres")]
+    path.write_text(
+        f'<a>millercenter.org</a><p>menú {LONG}</p><div class="transcript-inner"><p>A &amp; B {LONG}</p><p>corto</p></div><p>pie {LONG}</p>',
+        "utf-8",
+    )
+    assert [(b.location, b.text) for b in read_html(path)] == [("párrafo 1", f"A & B {LONG}")]
+
+
+def test_html_keeps_main_content_and_skips_menus(tmp_path: Path):
+    path = tmp_path / "page.html"
+    path.write_text(f"<nav><p>menú {LONG}</p></nav><main><p>texto {LONG}</p></main><p>aviso {LONG}</p>", "utf-8")
+    assert [b.text for b in read_html(path)] == [f"texto {LONG}"]
 
 
 def test_unknown_format_is_rejected(tmp_path: Path):

@@ -1,8 +1,8 @@
 """Lectura de documentos conservando la ubicación de cada bloque."""
 
-import html
 import re
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 
 
@@ -29,19 +29,63 @@ def read_pdf(path: Path) -> list[Block]:
     return blocks
 
 
-def read_transcript(path: Path) -> list[Block]:
-    """Párrafos de la transcripción de un discurso del Miller Center."""
-    source = path.read_text(encoding="utf-8")
-    start = source.find('<div class="transcript-inner">')
-    if start < 0:
-        raise ValueError(f"No se encuentra la transcripción en {path.name}.")
-    body = source[start : source.find("</div>", start)]
-    blocks = []
-    for paragraph in re.findall(r"(?s)<p[^>]*>(.*?)</p>", body):
-        text = clean(html.unescape(re.sub(r"<[^>]+>", " ", paragraph)))
+class _Paragraphs(HTMLParser):
+    """Párrafos de una página, sin menús, formularios ni pies."""
+
+    SKIP = {"script", "style", "nav", "header", "footer", "aside", "form", "noscript", "button", "svg", "select"}
+    BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "blockquote", "div", "td", "br", "section", "article", "hr"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.parts: list[str] = []
+        self.paragraphs: list[str] = []
+
+    def flush(self) -> None:
+        text = clean(" ".join(self.parts))
+        self.parts = []
         if text:
-            blocks.append(Block(f"párrafo {len(blocks) + 1}", text))
-    return blocks
+            self.paragraphs.append(text)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.depth += 1
+        elif tag in self.BLOCK:
+            self.flush()
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self.depth = max(0, self.depth - 1)
+        elif tag in self.BLOCK:
+            self.flush()
+
+    def handle_data(self, data):
+        if self.depth == 0:
+            self.parts.append(data)
+
+
+# Dónde empieza y acaba el texto en cada web. Lo demás son menús y avisos.
+HTML_LIMITS = (
+    ("millercenter.org", '<div class="transcript-inner">', "</div>"),
+)
+MIN_WORDS = 8  # los bloques más cortos son enlaces, rótulos o restos de menú
+
+
+def read_html(path: Path) -> list[Block]:
+    source = path.read_text(encoding="utf-8", errors="replace")
+    for site, start, end in HTML_LIMITS:
+        if site in source and start in source:
+            begin = source.find(start)
+            source = source[begin : source.find(end, begin)]
+            break
+    else:
+        main = re.search(r"(?is)<main\b.*?</main>", source)
+        source = main.group(0) if main else source
+    parser = _Paragraphs()
+    parser.feed(source)
+    parser.flush()
+    texts = [t for t in parser.paragraphs if len(t.split()) >= MIN_WORDS]
+    return [Block(f"párrafo {n}", t) for n, t in enumerate(texts, 1)]
 
 
 def read_text(path: Path) -> list[Block]:
@@ -50,7 +94,7 @@ def read_text(path: Path) -> list[Block]:
     return [Block(f"párrafo {n}", t) for n, t in enumerate((t for t in texts if t), 1)]
 
 
-READERS = {".pdf": read_pdf, ".html": read_transcript, ".txt": read_text}
+READERS = {".pdf": read_pdf, ".html": read_html, ".txt": read_text}
 
 
 def read_document(path: Path) -> list[Block]:

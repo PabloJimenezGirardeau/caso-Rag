@@ -1,14 +1,20 @@
-"""Construye la base de datos a partir de data/raw. Uso: python scripts/build.py"""
+"""Construye la base de datos a partir de data/raw.
+
+Uso: python scripts/build.py [--permitir-faltantes]
+Con --permitir-faltantes, los archivos que no estén en data/raw se omiten con un aviso,
+en lugar de detener la construcción. Sirve para otro equipo que no tenga todas las descargas.
+"""
 
 import csv
 import hashlib
 import sys
+import time
 
 from memoria_economica.config import ROOT, database_path, series_config, settings, vocabulary
 from memoria_economica.database import create
 from memoria_economica.ingestion.chunking import split
 from memoria_economica.ingestion.readers import read_document
-from memoria_economica.retrieval.embeddings import count_tokens, embed
+from memoria_economica.retrieval.embeddings import count_tokens, device, embed
 from memoria_economica.series.loaders import READERS, read_world_bank_kinds
 
 TERRITORIES = "data/raw/series/bm/paises.csv"
@@ -19,12 +25,22 @@ def read_table(name: str) -> list[dict[str, str]]:
         return list(csv.DictReader(file, delimiter=";"))
 
 
-def load_files(db) -> list[dict[str, str]]:
+def load_files(db, allow_missing: bool) -> list[dict[str, str]]:
     """Registra fuentes y archivos tras comprobar que cada archivo es el que se descargó."""
     inventory = {row["fuente_id"]: row for row in read_table("data/inventory.csv")}
-    records = read_table("data/files.csv")
-    for record in records:
-        digest = hashlib.sha256((ROOT / record["ruta"]).read_bytes()).hexdigest()
+    records = []
+    for record in read_table("data/files.csv"):
+        # Los documentos descartados por calidad no entran en el índice.
+        if "no utilizable" in inventory[record["fuente_id"]]["estado"]:
+            continue
+        path = ROOT / record["ruta"]
+        if not path.exists():
+            if not allow_missing:
+                raise FileNotFoundError(f"Falta {record['ruta']}. Usa --permitir-faltantes para omitirlo.")
+            print(f"Aviso: falta {record['ruta']}; se omite")
+            continue
+        records.append(record)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != record["sha256"]:
             raise ValueError(f"La huella de {record['ruta']} no coincide con data/files.csv.")
         source = inventory[record["fuente_id"]]
@@ -89,24 +105,28 @@ def load_embeddings(db) -> None:
     """Los vectores se guardan: no se recalculan en cada pregunta."""
     rows = db.execute("SELECT chunk_id, text FROM chunks ORDER BY chunk_id").fetchall()
     options = settings()["embeddings"]
+    start = time.perf_counter()
     vectors = embed([text for _, text in rows])
+    seconds = time.perf_counter() - start
     db.executemany(
         "INSERT INTO embeddings VALUES (?, ?)", [(i, v.tobytes()) for (i, _), v in zip(rows, vectors)]
     )
     for key in ("modelo", "revision"):
         db.execute("INSERT INTO metadata VALUES (?, ?)", (key, options[key]))
     cut = sum(count_tokens(text) > options["max_tokens"] for _, text in rows)
-    print(f"Embeddings: {len(rows)} trozos, {vectors.shape[1]} dimensiones, {cut} recortados por el modelo")
+    print(f"Embeddings: {len(rows)} trozos en {seconds:.0f} s con {device()}, {vectors.shape[1]} dimensiones, {cut} recortados por el modelo")
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     db = create(database_path())
     with db:
-        records = load_files(db)
+        records = load_files(db, "--permitir-faltantes" in sys.argv)
         kinds = read_world_bank_kinds(ROOT / TERRITORIES)
+        present = {record["ruta"] for record in records}
         for serie in series_config():
-            load_series(db, serie, kinds)
+            if serie["ruta"] in present:
+                load_series(db, serie, kinds)
         for record in records:
             if record["ruta"].startswith("data/raw/documentos/"):
                 load_document(db, record)

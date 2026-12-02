@@ -103,3 +103,223 @@ ruta = "documentos/bde_malo_de_molina_2019.pdf"
 fuente_id = "D24"
 url = "https://digitallibrary.un.org/record/1298629/files/E_2017_50-ES.pdf"
 ruta = "documentos/onu_wess_2017_es.pdf"
+
+[[descarga]]
+fuente_id = "D01"
+url = "https://www.nber.org/system/files/working_papers/w6060/w6060.pdf"
+ruta = "documentos/d01_the_gold_standard_and_the.pdf"
+
+[[descarga]]
+fuente_id = "D02"
+url = "https://www.nber.org/system/files/chapters/c11126/c11126.pdf"
+ruta = "documentos/d02_the_gold_standard_the_traditional.pdf"
+
+[[descarga]]
+fuente_id = "D03"
+url = "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja47.pdf"
+ruta = "documentos/d03_ventajas_y_riesgos_del_patron.pdf"
+
+[[descarga]]
+fuente_id = "D04"
+url = "https://encyclopedia.1914-1918-online.net/article/war-finance/"
+ruta = "documentos/d04_war_finance.html"
+
+[[descarga]]
+fuente_id = "D05"
+url = "https://encyclopedia.1914-1918-online.net/article/war-finance-germany/"
+ruta = "documentos/d05_war_finance_germany.html"
+
+[[descarga]]
+fuente_id = "D06"
+url = "https://www.nber.org/system/files/working_papers/w10580/w10580.pdf"
+ruta = "documentos/d06_until_it_s_over_over.pdf"
+
+[[descarga]]
+fuente_id = "D07"
+url = "https://www.nber.org/chapters/c11452.pdf"
+ruta = "documentos/d07_the_ends_of_four_big.pdf"
+
+[[descarga]]
+fuente_id = "D09"
+url = "https://history.state.gov/milestones/1921-1936/dawes"
+ruta = "documentos/d09_the_dawes_plan_the_young.html"
+
+[[descarga]]
+fuente_id = "D10"
+url = "https://www.nber.org/system/files/working_papers/w3488/w3488.pdf"
+ruta = "documentos/d10_the_gold_standard_deflation_and.pdf"
+
+[[descarga]]
+fuente_id = "D11"
+url = "https://www.nber.org/system/files/working_papers/w3829/w3829.pdf"
+ruta = "documentos/d11_what_ended_the_great_depression.pdf"
+
+[[descarga]]
+fuente_id = "D12"
+url = "https://www.federalreservehistory.org/essays/great-depression"
+ruta = "documentos/d12_the_great_depression.html"
+
+[[descarga]]
+fuente_id = "D14"
+url = "https://recyt.fecyt.es/index.php/Hyp/article/download/41322/23500"
+ruta = "documentos/d14_politica_y_economia_los_factores.pdf"
+
+[[descarga]]
+fuente_id = "D15"
+url = "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr234.pdf"
+ruta = "documentos/d15_great_expectations_and_the_end.pdf"
+
+[[descarga]]
+fuente_id = "D16"
+url = "https://avalon.law.yale.edu/20th_century/decad047.asp"
+ruta = "documentos/d16_the_bretton_woods_agreements.html"
+
+[[descarga]]
+fuente_id = "D18"
+url = "https://www.nber.org/system/files/working_papers/w4033/w4033.pdf"
+ruta = "documentos/d18_the_bretton_woods_international_monetary.pdf"
+
+[[descarga]]
+fuente_id = "D19"
+url = "https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace"
+ruta = "documentos/d19_address_to_the_nation_outlining.html"
+
+[[descarga]]
+fuente_id = "D20"
+url = "https://www.congress.gov/crs_external_products/R/PDF/R45079/R45079.3.pdf"
+ruta = "documentos/d20_the_marshall_plan_design_accomplishments.pdf"
+
+[[descarga]]
+fuente_id = "D21"
+url = "https://www.nber.org/system/files/working_papers/w3899/w3899.pdf"
+ruta = "documentos/d21_the_marshall_plan_history_s.pdf"
+
+[[descarga]]
+fuente_id = "D25"
+url = "https://www.nber.org/system/files/working_papers/w10855/w10855.pdf"
+ruta = "documentos/d25_oil_and_the_macroeconomy_since.pdf"
+
+[[descarga]]
+fuente_id = "D26"
+url = "https://www.nber.org/system/files/working_papers/w14563/w14563.pdf"
+ruta = "documentos/d26_the_supply_shock_explanation_of.pdf"
+
+[[descarga]]
+fuente_id = "D27"
+url = "https://www.federalreservehistory.org/essays/great-inflation"
+ruta = "documentos/d27_the_great_inflation.html"
+
+[[descarga]]
+fuente_id = "D28"
+url = "https://revistas.uned.es/index.php/ETFV/article/download/11414/13698/27511"
+ruta = "documentos/d28_el_impacto_de_la_crisis.pdf"
+
+[[descarga]]
+fuente_id = "D29"
+url = "https://repositorio.cepal.org/bitstream/handle/11362/37070/S20131019_es.pdf"
+ruta = "documentos/d29_la_crisis_latinoamericana_de_la.pdf"
+
+[[descarga]]
+fuente_id = "D30"
+url = "https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part2-05.pdf"
+ruta = "documentos/d30_the_ldc_debt_crisis_history.pdf"
+
+[[descarga]]
+fuente_id = "D32"
+url = "https://www.wto.org/spanish/res_s/booksp_s/anrep_s/world_trade_report08_s.pdf"
+ruta = "documentos/d32_informe_sobre_el_comercio_mundial.pdf"
+
+[[descarga]]
+fuente_id = "D33"
+url = "https://www.nber.org/system/files/working_papers/w21906/w21906.pdf"
+ruta = "documentos/d33_the_china_shock_learning_from.pdf"
+
+[[descarga]]
+fuente_id = "D35"
+url = "https://eml.berkeley.edu/~eichengr/econ_impact_euro_integ.pdf"
+ruta = "documentos/d35_the_economic_impact_of_european.pdf"
+
+[[descarga]]
+fuente_id = "D36"
+url = "https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_PEE/111art02.pdf"
+ruta = "documentos/d36_articulo_sobre_convergencia_e_integracion.pdf"
+
+[[descarga]]
+fuente_id = "D39"
+url = "https://ec.europa.eu/economy_finance/publications/pages/publication6161_en.pdf"
+ruta = "documentos/d39_report_on_economic_and_monetary.pdf"
+
+[[descarga]]
+fuente_id = "D42"
+url = "https://www.ecb.europa.eu/pub/pdf/other/10thanniversaryoftheecbmb200806es.pdf"
+ruta = "documentos/d42_boletin_mensual_10_aniversario_del.pdf"
+
+[[descarga]]
+fuente_id = "D43"
+url = "https://www.nber.org/system/files/working_papers/w6150/w6150.pdf"
+ruta = "documentos/d43_the_political_economy_of_the.pdf"
+
+[[descarga]]
+fuente_id = "D44"
+url = "https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/Articulos%20Prensa/AAAA-2023-03-17-hdc.pdf"
+ruta = "documentos/d44_veinte_anos_de_transformaciones_economicas.pdf"
+
+[[descarga]]
+fuente_id = "D45"
+url = "https://fcic-static.law.stanford.edu/cdn_media/fcic-reports/fcic_final_report_conclusions.pdf"
+ruta = "documentos/d45_conclusions_of_the_financial_crisis.pdf"
+
+[[descarga]]
+fuente_id = "D46"
+url = "https://www.nber.org/system/files/working_papers/w14612/w14612.pdf"
+ruta = "documentos/d46_deciphering_the_liquidity_and_credit.pdf"
+
+[[descarga]]
+fuente_id = "D47"
+url = "https://www.un.org/en/ga/econcrisissummit/docs/FinalReport_CoE.pdf"
+ruta = "documentos/d47_report_of_the_commission_of.pdf"
+
+[[descarga]]
+fuente_id = "D48"
+url = "https://www.nber.org/system/files/working_papers/w15524/w15524.pdf"
+ruta = "documentos/d48_from_great_depression_to_great.pdf"
+
+[[descarga]]
+fuente_id = "D49"
+url = "https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/InformacionInteres/ReestructuracionSectorFinanciero/Arc/Fic/InformeCrisis_Completo_web.pdf"
+ruta = "documentos/d49_informe_sobre_la_crisis_financiera.pdf"
+
+[[descarga]]
+fuente_id = "D50"
+url = "https://www.brookings.edu/wp-content/uploads/2012/03/2012a_shambaugh.pdf"
+ruta = "documentos/d50_the_euro_s_three_crises.pdf"
+
+[[descarga]]
+fuente_id = "D51"
+url = "https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html"
+ruta = "documentos/d51_discurso_whatever_it_takes.html"
+
+[[descarga]]
+fuente_id = "D53"
+url = "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/12/Fich/cap1.pdf"
+ruta = "documentos/d53_informe_anual_2012_capitulo_1.pdf"
+
+[[descarga]]
+fuente_id = "D54"
+url = "https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/20/Fich/InfAnual_2020-Cap1.pdf"
+ruta = "documentos/d54_informe_anual_2020_capitulo_1.pdf"
+
+[[descarga]]
+fuente_id = "D55"
+url = "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/22/Fich/InfAnual_2022_Cap3.pdf"
+ruta = "documentos/d55_informe_anual_2022_capitulo_3.pdf"
+
+[[descarga]]
+fuente_id = "D56"
+url = "https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/ComunicadosBCE/NotasInformativasBCE/20/is200312.pdf"
+ruta = "documentos/d56_rueda_de_prensa_del_bce.pdf"
+
+[[descarga]]
+fuente_id = "D57"
+url = "https://www.un.org/development/desa/dpad/wp-content/uploads/sites/45/WESP_2021_Global_Press_Release_S.pdf"
+ruta = "documentos/d57_situacion_y_perspectivas_de_la.pdf"
