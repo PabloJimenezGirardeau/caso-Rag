@@ -42,6 +42,8 @@ def main() -> None:
         "python": platform.python_version(),
         "torch": torch.__version__,
         "cuda_de_torch": torch.version.cuda,
+        "rocm_de_torch": getattr(torch.version, "hip", None),
+        "variables_amd": {k: os.environ.get(k) for k in ("HSA_OVERRIDE_GFX_VERSION", "HSA_ENABLE_SDMA")},
         "dispositivo": embeddings.device(),
         "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         "memoria_gpu_gb": round(torch.cuda.get_device_properties(0).total_memory / 1e9, 1) if torch.cuda.is_available() else None,

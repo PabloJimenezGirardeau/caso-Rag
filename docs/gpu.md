@@ -1,56 +1,70 @@
-# Ejecutar en el equipo con GPU
+# Ejecutar en el PC de la universidad (GPU AMD con ROCm, Linux)
 
-Pasos para el ordenador de la universidad (Windows con GPU NVIDIA). Todo queda dentro de la carpeta del proyecto.
+El PC de la universidad tiene una GPU AMD y Linux. PyTorch la usa a través de ROCm y la ve como si fuera `cuda`, así que el código del proyecto no cambia. Todo se instala dentro de la carpeta del proyecto.
 
-## 1. Comprobar la GPU
+## 1. Clonar y preparar el entorno
 
-```powershell
-nvidia-smi
-```
-
-Anota el modelo, la memoria y la «CUDA Version» que aparece arriba a la derecha.
-
-## 2. Clonar e instalar
-
-```powershell
+```bash
 git clone https://github.com/PabloJimenezGirardeau/caso-Rag.git
 cd caso-Rag
 git switch feat/corpus
-$env:POETRY_CACHE_DIR = "$PWD\.poetry-cache"
-poetry install
+python3 --version            # el proyecto usa Python 3.12
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-## 3. PyTorch con CUDA
+## 2. PyTorch para ROCm
 
-Lo que instala Poetry en Windows solo usa la CPU. En [pytorch.org](https://pytorch.org/get-started/locally/) elige Windows, Pip y una versión de CUDA igual o inferior a la de `nvidia-smi`, y copia la dirección `--index-url` que te dé. Por ejemplo, para CUDA 12.8:
+Es la versión que ya funcionó en este PC con el caso del cáncer:
 
-```powershell
-poetry run python -m pip install --no-cache-dir --no-deps --force-reinstall torch==2.15.0 --index-url https://download.pytorch.org/whl/cu128
-poetry run python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```bash
+pip install --no-cache-dir torch==2.9.1 --index-url https://download.pytorch.org/whl/rocm6.4
 ```
 
-Tiene que acabar en `True`.
+El resto de librerías, sin dejar que se cambie PyTorch:
+
+```bash
+pip install --no-cache-dir --no-deps -e .
+pip install --no-cache-dir transformers numpy pypdf openpyxl pytest
+```
+
+## 3. Variables de la GPU
+
+En cada terminal nueva, antes de usar Python. Son propias de esta GPU: sin la segunda, falla.
+
+```bash
+export HSA_OVERRIDE_GFX_VERSION=10.3.0
+export HSA_ENABLE_SDMA=0
+python -c "import torch; print(torch.__version__, torch.version.hip, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+Tiene que salir `True` y el nombre de la GPU.
 
 ## 4. Modelo y datos
 
-```powershell
-poetry run python scripts/download_model.py
+```bash
+python scripts/download_model.py
 ```
 
-Los datos no están en git. Hay dos opciones:
-
-- **Copiarlos** (recomendado): copia la carpeta `data\raw` del portátil a la misma ruta en este equipo. Así los archivos son idénticos.
-- **Descargarlos aquí**: `poetry run python scripts/download.py`. Si alguno ha cambiado en la fuente, el script lo dice y no lo acepta.
+Los datos no están en git. Copia la carpeta `data/raw` del portátil a la misma ruta en este PC, así los archivos son idénticos. Si no puedes, `python scripts/download.py` los descarga y rechaza los que hayan cambiado en la fuente.
 
 ## 5. Construir y medir
 
-```powershell
-poetry run python scripts/build.py --permitir-faltantes
-poetry run python scripts/benchmark_embeddings.py
+```bash
+python scripts/build.py --permitir-faltantes
+python scripts/benchmark_embeddings.py
 ```
 
 Pega la salida de los dos comandos. El resultado queda también en `evaluation/benchmarks/`.
 
-## En un equipo compartido
+## Antes de ejecutar algo nuevo
 
-No inicies sesión en GitHub en un ordenador que usan otras personas. Basta con pegar la salida o copiar `evaluation/benchmarks/` a una memoria USB.
+`git pull`, y que el portátil haya hecho push antes.
+
+## Al dejar de usar el PC
+
+Si la cuenta de GitHub quedó iniciada en VS Code, ciérrala y revoca el acceso en GitHub (Settings → Applications).
+
+## Si algún día es un equipo Windows con NVIDIA
+
+`nvidia-smi` indica la versión de CUDA. Después de `poetry install`, se reinstala PyTorch con la dirección que dé [pytorch.org](https://pytorch.org/get-started/locally/) para esa versión, con `--no-deps`. No hacen falta las variables del paso 3.
